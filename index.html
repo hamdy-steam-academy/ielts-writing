@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Academic Writing — Placement Test</title>
+<meta name="description" content="A 60-minute IELTS Academic Writing placement test: Task 1 (20 minutes) and Task 2 (40 minutes), with a marking sheet on the official IELTS writing criteria.">
+<meta name="theme-color" content="#0e2138">
+<style>
+  :root{
+    --navy:#0e2138; --navy-2:#16324f; --teal:#0d7c86; --gold:#c19233;
+    --ink:#16212e; --muted:#5c6b7d; --line:#dfe6ee; --bg:#f3f6fa; --card:#ffffff;
+    --ok:#1c7a4d; --warn:#a8501c; --soft:#eef3f8;
+    --radius:16px; --shadow:0 1px 2px rgba(14,33,56,.06),0 8px 24px rgba(14,33,56,.06);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+       -webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  /* ---------- header ---------- */
+  .top{background:var(--navy);color:#fff}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,var(--teal),#0b5f68);
+    display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.04em;flex:none}
+  .brand .txt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfdcea;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .credit-top{font-size:12px;color:#a9bccf;text-align:right;line-height:1.35}
+  .credit-top b{color:#fff;font-weight:600;display:block}
+  /* ---------- hero ---------- */
+  .hero{background:
+      radial-gradient(900px 320px at 12% -10%,rgba(13,124,134,.35),transparent 60%),
+      radial-gradient(700px 300px at 100% 0%,rgba(193,146,51,.22),transparent 55%),
+      var(--navy);
+    color:#fff;padding:30px 0 34px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9fc3c7;margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.14;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{margin:0;color:#cfdcea;max-width:60ch;font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-size:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);
+    color:#e8eff6;padding:6px 11px;border-radius:999px;white-space:nowrap}
+  /* ---------- timer bar ---------- */
+  .timerbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(14,33,56,.05)}
+  .timerbar .wrap{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+  .tb-task{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:11px}
+  .tb-task button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--muted);
+    padding:7px 11px;border-radius:8px;cursor:pointer}
+  .tb-task button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(14,33,56,.15)}
+  .clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;letter-spacing:.02em;color:var(--navy);
+    margin-left:auto;min-width:74px;text-align:right}
+  .clock.warn{color:var(--warn)}
+  .clock.over{color:#b3261e}
+  .tb-btn{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--navy);
+    padding:8px 12px;border-radius:10px;cursor:pointer}
+  .tb-btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tb-btn:active{transform:translateY(1px)}
+  /* ---------- cards ---------- */
+  main{padding:22px 0 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px;margin:0 0 18px}
+  .card h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 4px;color:var(--navy)}
+  .card h3{font-size:15px;margin:22px 0 8px;color:var(--navy)}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 8px;font-weight:700}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  ol.steps{margin:0;padding-left:20px}
+  ol.steps li{margin:0 0 8px}
+  ol.steps b{color:var(--navy)}
+  .note{background:#fbf7ec;border:1px solid #efe2c4;border-radius:12px;padding:12px 14px;font-size:14px;color:#6a5626}
+  .note b{color:#4d3d16}
+  /* ---------- exam prompt ---------- */
+  .exam{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px;
+    background:#fbfdff}
+  .exam .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--navy2);
+    border:1px solid #e2ebf3;white-space:nowrap}
+  .tag.time{background:#eaf5f6;border-color:#cfe7e9;color:#0a5f67}
+  .prompt{font-size:15.5px;margin:0 0 14px}
+  .prompt strong{color:var(--navy)}
+  .figure{margin:6px 0 4px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 6px 2px}
+  .figure svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+  figcaption{font-size:12px;color:var(--muted);padding:4px 8px 8px}
+  .tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--muted);
+    padding:8px 12px;border-radius:10px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .panel[hidden]{display:none}
+  /* ---------- writing box ---------- */
+  .writer{margin-top:16px}
+  .writer label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;
+    font-weight:700;color:var(--navy);margin-bottom:6px}
+  .count{font-weight:600;color:var(--muted);font-size:13px}
+  .count.good{color:var(--ok)}
+  textarea{width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px;
+    font:inherit;font-size:16px;line-height:1.6;background:#fff;color:var(--ink)}
+  textarea:focus{outline:2px solid rgba(13,124,134,.35);outline-offset:1px;border-color:var(--teal)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--navy);
+    padding:10px 14px;border-radius:11px;cursor:pointer;min-height:44px}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.ghost{background:#fff}
+  .btn:active{transform:translateY(1px)}
+  .saved{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:18px}
+  /* ---------- marking sheet ---------- */
+  .grid{display:grid;gap:12px}
+  .crit{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+  .crit .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .crit .name{font-weight:700;color:var(--navy);font-size:14.5px}
+  .crit .code{font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;
+    color:var(--navy);min-width:96px;min-height:40px}
+  details{margin-top:8px}
+  summary{cursor:pointer;font-size:13px;color:var(--teal);font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--teal)}
+  details[open] summary::before{content:"▾ "}
+  .bands{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .bands li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #f0f4f8;
+    font-size:13.5px;color:#33465a}
+  .bands li b{color:var(--navy);font-variant-numeric:tabular-nums}
+  .bands li.hit{background:#f2fbf7}
+  .result{background:var(--navy);color:#fff;border-radius:14px;padding:18px;margin-top:18px}
+  .result .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fb6cb;margin:0 0 6px}
+  .result .big{font-family:var(--serif);font-size:40px;line-height:1;margin:0}
+  .result .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.16)}
+  .result .split div p{margin:0;font-size:13px;color:#b9cadb}
+  .result .split div strong{font-size:20px;font-family:var(--serif);font-weight:600}
+  .formula{font-size:12.5px;color:#9fb6cb;margin:14px 0 0;line-height:1.6}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;color:var(--muted);font-size:13px}
+  footer .sig{font-family:var(--serif);font-size:17px;color:var(--navy);margin:0 0 4px}
+  footer p{margin:0 0 6px}
+  .tiny{font-size:11.5px;color:#8595a6;line-height:1.55}
+  @media (min-width:760px){
+    h1{font-size:42px}
+    .card{padding:26px}
+    .crit .head{flex-wrap:nowrap}
+    .grid.two{grid-template-columns:1fr 1fr}
+    #grid1,#grid2{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:520px){
+    h1{font-size:29px}
+    .clock{font-size:18px;min-width:64px}
+    .tb-btn{padding:8px 10px;font-size:12.5px}
+    .result .big{font-size:34px}
+  }
+  @media print{
+    .timerbar,.tabs,.btn,.toolbar,footer .tiny{display:none!important}
+    body{background:#fff}
+    .card{box-shadow:none;border-color:#ccd6e0;break-inside:avoid}
+    .result{background:#fff;color:#000;border:1px solid #999}
+    .result .lbl,.formula{color:#333}
+    .result .split div p{color:#333}
+    textarea{border:1px solid #999;min-height:120px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">AW</div>
+      <div class="txt">IELTS Writing</div>
+    </div>
+    <div class="credit-top"><b>Designed by Dr.&nbsp;Mohamed Hamdy</b>Placement &amp; marking pack</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Writing placement test</p>
+    <h1>IELTS Academic Writing<br>Placement Test</h1>
+    <p class="lede">One full writing paper under exam conditions: a 20-minute report on visual data and a 40-minute discursive essay, followed by a marking sheet built on the four official IELTS writing criteria.</p>
+    <div class="chips">
+      <span class="chip">60 minutes</span>
+      <span class="chip">Task 1 &middot; 20 min &middot; 150+ words</span>
+      <span class="chip">Task 2 &middot; 40 min &middot; 250+ words</span>
+      <span class="chip">No sign-in needed</span>
+    </div>
+  </div>
+</section>
+
+<div class="timerbar" role="region" aria-label="Task timer">
+  <div class="wrap">
+    <div class="tb-task" role="group" aria-label="Choose the task you are writing">
+      <button type="button" id="pick1" aria-pressed="true">Task 1 &middot; 20:00</button>
+      <button type="button" id="pick2" aria-pressed="false">Task 2 &middot; 40:00</button>
+    </div>
+    <div class="clock" id="clock" aria-live="off">20:00</div>
+    <button type="button" class="tb-btn primary" id="startBtn">Start</button>
+    <button type="button" class="tb-btn" id="resetBtn">Reset</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card" aria-labelledby="howto">
+    <p class="kicker">Before you start</p>
+    <h2 id="howto">How to take this test</h2>
+    <p class="sub">Sit it in one go, without a dictionary or help. Write straight into the boxes below.</p>
+    <ol class="steps">
+      <li><b>Task 1 &mdash; 20 minutes.</b> Write at least 150 words. Choose one option (a line graph or a process diagram), summarise the main features and make comparisons where they matter.</li>
+      <li><b>Task 2 &mdash; 40 minutes.</b> Write at least 250 words. Give a clear position and support it with reasons and examples.</li>
+      <li><b>Use the timer.</b> Pick the task, press Start, and stop writing when the clock reaches zero. You may go back to Task 1 only if you finish Task 2 early.</li>
+      <li><b>Send your work.</b> Press <em>Copy both answers</em> or <em>Download answers</em> at the end and send the text to Dr.&nbsp;Mohamed Hamdy for marking.</li>
+    </ol>
+    <p class="note" style="margin-top:16px"><b>Your answers stay on this device.</b> They are saved in this browser as you type, so a refresh will not lose them. Nothing is uploaded and there is no account to create.</p>
+  </section>
+
+  <section class="card" aria-labelledby="task1">
+    <p class="kicker">Writing Task 1 &middot; 20 minutes &middot; 150+ words</p>
+    <h2 id="task1">Task 1 &mdash; Report on visual data</h2>
+    <p class="sub">You should spend about 20 minutes on this task. Choose <b>one</b> of the two options below.</p>
+
+    <div class="tabs" role="tablist" aria-label="Task 1 options">
+      <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA">Option A &middot; Line graph</button>
+      <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB">Option B &middot; Process diagram</button>
+    </div>
+
+    <div class="panel" id="panelA" role="tabpanel" aria-labelledby="tabA">
+      <div class="exam">
+        <div class="meta">
+          <span class="tag time">About 20 minutes</span>
+          <span class="tag">At least 150 words</span>
+        </div>
+        <p class="prompt">The graph below shows the percentage of households with access to the internet in three countries between 2000 and 2020.</p>
+        <p class="prompt"><strong>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</strong></p>
+        <figure class="figure">
+          <svg viewBox="0 0 470 340" role="img" aria-label="Line graph: percentage of households with internet access in Australia, Brazil and India, from 2000 to 2020. Australia rises from 50 to 96 percent, Brazil from 9 to 71 percent, India from 1 to 45 percent.">
+            <rect x="0" y="0" width="470" height="340" fill="#ffffff"/>
+            <text x="56" y="20" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#0e2138">Households with internet access (%)</text>
+            <g font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#33465a">
+              <circle cx="60" cy="41" r="5" fill="#0d7c86"/><text x="71" y="45">Australia</text>
+              <circle cx="152" cy="41" r="5" fill="#c19233"/><text x="163" y="45">Brazil</text>
+              <circle cx="232" cy="41" r="5" fill="#8c5ba8"/><text x="243" y="45">India</text>
+            </g>
+            <g stroke="#e6edf4" stroke-width="1">
+              <line x1="56" y1="70" x2="452" y2="70"/>
+              <line x1="56" y1="121.5" x2="452" y2="121.5"/>
+              <line x1="56" y1="173" x2="452" y2="173"/>
+              <line x1="56" y1="224.5" x2="452" y2="224.5"/>
+              <line x1="56" y1="276" x2="452" y2="276"/>
+            </g>
+            <g font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#5c6b7d" text-anchor="end">
+              <text x="48" y="74.5">100</text>
+              <text x="48" y="126">75</text>
+              <text x="48" y="177.5">50</text>
+              <text x="48" y="229">25</text>
+              <text x="48" y="280.5">0</text>
+            </g>
+            <line x1="56" y1="70" x2="56" y2="276" stroke="#9fb0c2" stroke-width="1.4"/>
+            <line x1="56" y1="276" x2="452" y2="276" stroke="#9fb0c2" stroke-width="1.4"/>
+            <g font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#5c6b7d" text-anchor="middle">
+              <text x="56" y="296">2000</text>
+              <text x="155" y="296">2005</text>
+              <text x="254" y="296">2010</text>
+              <text x="353" y="296">2015</text>
+              <text x="452" y="296">2020</text>
+            </g>
+            <text x="254" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#5c6b7d" text-anchor="middle">Year</text>
+            <polyline fill="none" stroke="#0d7c86" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"
+              points="56,173 155,144.2 254,113.3 353,94.7 452,78.2"/>
+            <polyline fill="none" stroke="#c19233" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"
+              points="56,257.5 155,232.7 254,193.6 353,160.6 452,129.7"/>
+            <polyline fill="none" stroke="#8c5ba8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"
+              points="56,273.9 155,269.8 254,251.3 353,222.4 452,183.3"/>
+            <g fill="#fff" stroke-width="2.8">
+              <circle cx="56" cy="173" r="5" stroke="#0d7c86"/><circle cx="155" cy="144.2" r="5" stroke="#0d7c86"/>
+              <circle cx="254" cy="113.3" r="5" stroke="#0d7c86"/><circle cx="353" cy="94.7" r="5" stroke="#0d7c86"/>
+              <circle cx="452" cy="78.2" r="5" stroke="#0d7c86"/>
+              <circle cx="56" cy="257.5" r="5" stroke="#c19233"/><circle cx="155" cy="232.7" r="5" stroke="#c19233"/>
+              <circle cx="254" cy="193.6" r="5" stroke="#c19233"/><circle cx="353" cy="160.6" r="5" stroke="#c19233"/>
+              <circle cx="452" cy="129.7" r="5" stroke="#c19233"/>
+              <circle cx="56" cy="273.9" r="5" stroke="#8c5ba8"/><circle cx="155" cy="269.8" r="5" stroke="#8c5ba8"/>
+              <circle cx="254" cy="251.3" r="5" stroke="#8c5ba8"/><circle cx="353" cy="222.4" r="5" stroke="#8c5ba8"/>
+              <circle cx="452" cy="183.3" r="5" stroke="#8c5ba8"/>
+            </g>
+          </svg>
+          <figcaption>Figures are illustrative and prepared for this practice test.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="panel" id="panelB" role="tabpanel" aria-labelledby="tabB" hidden>
+      <div class="exam">
+        <div class="meta">
+          <span class="tag time">About 20 minutes</span>
+          <span class="tag">At least 150 words</span>
+        </div>
+        <p class="prompt">The diagram below shows the stages by which water from a river is treated and supplied to households.</p>
+        <p class="prompt"><strong>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</strong></p>
+        <figure class="figure">
+          <svg viewBox="0 0 470 420" role="img" aria-label="Process diagram with six stages, from river water to households: screening and sedimentation, filtration through sand beds, chlorination, storage tank, then distribution by pipes.">
+            <defs>
+              <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#0d7c86"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="470" height="420" fill="#ffffff"/>
+            <g font-family="Segoe UI, Arial, sans-serif">
+              <rect x="55" y="12" width="360" height="50" rx="12" fill="#eef7f8" stroke="#bfdfe2"/>
+              <text x="235" y="33" text-anchor="middle" font-size="15" font-weight="600" fill="#16212e">River water</text>
+              <text x="235" y="51" text-anchor="middle" font-size="12.5" fill="#5c6b7d">taken from the river</text>
+
+              <rect x="55" y="80" width="360" height="50" rx="12" fill="#f7f9fc" stroke="#d5e0ea"/>
+              <text x="235" y="101" text-anchor="middle" font-size="15" font-weight="600" fill="#16212e">Screening and sedimentation</text>
+              <text x="235" y="119" text-anchor="middle" font-size="12.5" fill="#5c6b7d">solid material settles at the bottom</text>
+
+              <rect x="55" y="148" width="360" height="50" rx="12" fill="#f7f9fc" stroke="#d5e0ea"/>
+              <text x="235" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#16212e">Filtration</text>
+              <text x="235" y="187" text-anchor="middle" font-size="12.5" fill="#5c6b7d">water passes through sand beds</text>
+
+              <rect x="55" y="216" width="360" height="50" rx="12" fill="#f7f9fc" stroke="#d5e0ea"/>
+              <text x="235" y="237" text-anchor="middle" font-size="15" font-weight="600" fill="#16212e">Chlorination</text>
+              <text x="235" y="255" text-anchor="middle" font-size="12.5" fill="#5c6b7d">chemicals are added</text>
+
+              <rect x="55" y="284" width="360" height="50" rx="12" fill="#f7f9fc" stroke="#d5e0ea"/>
+              <text x="235" y="305" text-anchor="middle" font-size="15" font-weight="600" fill="#16212e">Storage tank</text>
+              <text x="235" y="323" text-anchor="middle" font-size="12.5" fill="#5c6b7d">held until it is needed</text>
+
+              <rect x="55" y="352" width="360" height="50" rx="12" fill="#eef7f8" stroke="#bfdfe2"/>
+              <text x="235" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="#16212e">Households</text>
+              <text x="235" y="391" text-anchor="middle" font-size="12.5" fill="#5c6b7d">delivered through pipes</text>
+
+              <g stroke="#0d7c86" stroke-width="2.6" marker-end="url(#ar)">
+                <line x1="235" y1="64" x2="235" y2="76"/>
+                <line x1="235" y1="132" x2="235" y2="144"/>
+                <line x1="235" y1="200" x2="235" y2="212"/>
+                <line x1="235" y1="268" x2="235" y2="280"/>
+                <line x1="235" y1="336" x2="235" y2="348"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption>Stages are illustrative and prepared for this practice test.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="writer">
+      <label for="ans1">Your Task 1 answer <span class="count" id="c1">0 words</span></label>
+      <textarea id="ans1" spellcheck="false" placeholder="Write your report here. Aim for 150 words or more: an introduction, an overview of the main trends, then the key details with figures."></textarea>
+      <div class="row">
+        <button type="button" class="btn ghost" data-copy="ans1">Copy Task 1</button>
+        <button type="button" class="btn ghost" data-clear="ans1">Clear</button>
+      </div>
+      <div class="saved" id="s1"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="task2">
+    <p class="kicker">Writing Task 2 &middot; 40 minutes &middot; 250+ words</p>
+    <h2 id="task2">Task 2 &mdash; Essay</h2>
+    <p class="sub">You should spend about 40 minutes on this task.</p>
+    <div class="exam">
+      <div class="meta">
+        <span class="tag time">About 40 minutes</span>
+        <span class="tag">At least 250 words</span>
+      </div>
+      <p class="prompt">Write about the following topic:</p>
+      <p class="prompt" style="font-size:17px;color:#0e2138;font-weight:600;line-height:1.45">Some people believe that unpaid community service should be a compulsory part of high school programmes. To what extent do you agree or disagree with this view?</p>
+      <p class="prompt" style="margin-bottom:0"><strong>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</strong></p>
+    </div>
+    <div class="writer">
+      <label for="ans2">Your Task 2 answer <span class="count" id="c2">0 words</span></label>
+      <textarea id="ans2" spellcheck="false" style="min-height:280px" placeholder="Write your essay here. Aim for 250 words or more: an introduction that states your position, two or three developed body paragraphs, and a conclusion."></textarea>
+      <div class="row">
+        <button type="button" class="btn ghost" data-copy="ans2">Copy Task 2</button>
+        <button type="button" class="btn ghost" data-clear="ans2">Clear</button>
+      </div>
+      <div class="saved" id="s2"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="send">
+    <p class="kicker">When the clock stops</p>
+    <h2 id="send">Send your answers</h2>
+    <p class="sub">Both answers are put together in one message, with the word count of each task, so they can be marked against the criteria below.</p>
+    <div class="row">
+      <button type="button" class="btn primary" id="copyAll">Copy both answers</button>
+      <button type="button" class="btn" id="downloadAll">Download answers (.txt)</button>
+    </div>
+    <div class="saved" id="sendState"></div>
+  </section>
+
+  <section class="card" aria-labelledby="marking">
+    <p class="kicker">Marking sheet &middot; official criteria</p>
+    <h2 id="marking">How this paper is marked</h2>
+    <p class="sub">Each task is marked on four criteria, one band for each. Open a criterion to read the shortened public descriptors for bands 4 to 9, then choose the band that fits the script.</p>
+
+    <h3>Task 1 &mdash; four criteria</h3>
+    <div class="grid" id="grid1"></div>
+
+    <h3>Task 2 &mdash; four criteria</h3>
+    <div class="grid" id="grid2"></div>
+
+    <div class="result" id="result">
+      <p class="lbl">Estimated overall writing band</p>
+      <p class="big" id="overall">&mdash;</p>
+      <div class="split">
+        <div><p>Task 1 band</p><strong id="t1band">&mdash;</strong></div>
+        <div><p>Task 2 band</p><strong id="t2band">&mdash;</strong></div>
+      </div>
+      <p class="formula" id="formula">Choose a band for all eight criteria to see the result. Each task band is the average of its four criteria, rounded to the nearest half band. The overall writing band weights Task 2 twice as heavily as Task 1: (Task 1 + Task 2 &times; 2) &divide; 3, again rounded to the nearest half band.</p>
+    </div>
+
+    <h3>Marker's notes</h3>
+    <label for="notes" class="sub" style="display:block;margin-bottom:6px">What to work on next</label>
+    <textarea id="notes" style="min-height:120px" placeholder="Strengths, the two or three things to fix first, and the next band's requirements."></textarea>
+    <div class="toolbar">
+      <button type="button" class="btn" id="printBtn">Print / save as PDF</button>
+      <button type="button" class="btn ghost" id="resetBands">Clear bands</button>
+    </div>
+    <p class="tiny" style="margin-top:14px">The band descriptions on this page are short summaries of the public IELTS Writing band descriptors, written in plain English for teaching. For any formal decision, use the official public descriptors published by the IELTS partners.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">Designed by Dr.&nbsp;Mohamed Hamdy</p>
+    <p>IELTS Academic Writing placement test and marking pack.</p>
+    <p class="tiny">IELTS is a registered trademark of the British Council, IDP: IELTS Australia and Cambridge University Press &amp; Assessment. This practice page is an independent teaching resource and is not affiliated with, or endorsed by, the IELTS partners.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- band descriptors ---------------- */
+  var D = {
+    TA: {name:"Task Achievement", code:"Task 1", bands:{
+      9:"Fully satisfies all the requirements of the task. Presents a fully developed response with a clear overview and skilfully selected key features.",
+      8:"Covers all requirements sufficiently. Presents, highlights and illustrates the key features clearly and appropriately, with a clear overview.",
+      7:"Covers the requirements. Has a clear overview of main trends, differences or stages, and clearly presents and highlights key features, though some could be more fully extended or supported.",
+      6:"Addresses the requirements. Has an overview with appropriately selected information, and presents and adequately highlights key features, but some details may be irrelevant, inappropriate or inaccurate.",
+      5:"Generally addresses the task. Recounts detail mechanically with no clear overview, and may present no data to support the description.",
+      4:"Attempts the task but does not cover all key features. Format may be inappropriate, key features may be confused with detail, and there may be no overview."
+    }},
+    CC: {name:"Coherence and Cohesion", code:"Both tasks", bands:{
+      9:"Uses cohesion in such a way that it attracts no attention. Skilfully manages paragraphing.",
+      8:"Sequences information and ideas logically. Manages all aspects of cohesion well, and uses paragraphing sufficiently and appropriately.",
+      7:"Logically organises information and ideas, with clear progression throughout. Uses a range of cohesive devices appropriately, and each paragraph has a clear central topic.",
+      6:"Arranges information and ideas coherently, with a clear overall progression. Uses cohesive devices, but not always mechanically; paragraphing may be inadequate, unclear or over-used.",
+      5:"Presents information with some organisation but there is a lack of overall progression. Cohesive devices are inadequate, inaccurate or over-used, and paragraphing may be inadequate or absent.",
+      4:"Presents information and ideas but these are not arranged coherently and there is no clear progression. Uses some basic cohesive devices, but these may be inaccurate or repetitive, and there may be no paragraphing."
+    }},
+    LR: {name:"Lexical Resource", code:"Both tasks", bands:{
+      9:"Uses a wide range of vocabulary with very natural and sophisticated control of lexical features. Rare minor errors occur only as slips.",
+      8:"Uses a wide vocabulary fluently and flexibly, with skilful use of uncommon items, though there may be occasional inaccuracies in word choice and collocation. Rare errors in spelling and word formation.",
+      7:"Uses a sufficient range of vocabulary to allow some flexibility and precision, and some less common items with awareness of style and collocation. Occasional errors in word choice, spelling and word formation.",
+      6:"Uses an adequate range of vocabulary for the task, and attempts some less common vocabulary, but with some inaccuracy. Errors in spelling and word formation do not impede communication.",
+      5:"Uses a limited range of vocabulary, adequate for familiar topics but with limited flexibility. Noticeable errors in spelling and word formation may cause some difficulty for the reader.",
+      4:"Uses only basic vocabulary, which is repetitive and inadequate for the task. Errors in spelling and word formation may cause strain for the reader."
+    }},
+    GRA: {name:"Grammatical Range and Accuracy", code:"Both tasks", bands:{
+      9:"Uses a wide range of structures with full flexibility and accuracy. Rare minor errors occur only as slips.",
+      8:"Uses a wide range of structures. The majority of sentences are error-free, with only occasional errors or inappropriacies.",
+      7:"Uses a variety of complex structures and produces frequent error-free sentences. Good control of grammar and punctuation, but a few errors may remain.",
+      6:"Uses a mix of simple and complex sentence forms. Some errors in grammar and punctuation occur, but they rarely reduce communication.",
+      5:"Uses a limited range of structures. Attempts complex sentences, but these tend to be less accurate than simple sentences, and errors may cause some difficulty for the reader.",
+      4:"Uses a very limited range of structures, and subordinate clauses are rare. Some structures are accurate, but errors predominate and cause strain for the reader."
+    }},
+    TR: {name:"Task Response", code:"Task 2", bands:{
+      9:"Fully addresses all parts of the task. Presents a fully developed position with relevant, fully extended and well supported ideas.",
+      8:"Sufficiently addresses all parts of the task. Presents a well-developed response with relevant, extended and supported ideas.",
+      7:"Addresses all parts of the task. Presents a clear position throughout, and presents, extends and supports main ideas, though there may be a tendency to over-generalise.",
+      6:"Addresses all parts of the task, though some parts may be more fully covered than others. Presents a relevant position, though the conclusions may become unclear or repetitive, and some ideas are inadequately developed.",
+      5:"Addresses the task only partially. Expresses a position but the development is not always clear, and some main ideas are limited and not sufficiently supported.",
+      4:"Responds to the task only in a minimal way, or the answer is tangential. The position is unclear and ideas are difficult to identify, repetitive or not supported."
+    }}
+  };
+
+  /* ---------------- build marking grids ---------------- */
+  function buildGrid(host, keys, taskId){
+    keys.forEach(function(key, i){
+      var d = D[key];
+      var wrap = document.createElement("div");
+      wrap.className = "crit";
+      var opts = '<option value="">Band</option>';
+      for (var b = 9; b >= 4; b--) opts += '<option value="'+b+'">Band '+b+'</option>';
+      var rows = "";
+      for (var bb = 9; bb >= 4; bb--) rows += '<li data-band="'+bb+'"><b>'+bb+'</b><span>'+d.bands[bb]+'</span></li>';
+      wrap.innerHTML =
+        '<div class="head"><div><div class="name">'+d.name+'</div><div class="code">'+d.code+'</div></div>'+
+        '<select aria-label="'+d.name+' band" data-task="'+taskId+'" data-key="'+key+'">'+opts+'</select></div>'+
+        '<details><summary>Band descriptors 4&ndash;9</summary><ul class="bands">'+rows+'</ul></details>';
+      host.appendChild(wrap);
+    });
+  }
+  buildGrid(document.getElementById("grid1"), ["TA","CC","LR","GRA"], 1);
+  buildGrid(document.getElementById("grid2"), ["TR","CC","LR","GRA"], 2);
+
+  /* ---------------- band maths ---------------- */
+  var selects = Array.prototype.slice.call(document.querySelectorAll("select[data-task]"));
+  function half(x){ return Math.round(x * 2) / 2; }
+  function fmt(x){ return (Math.round(x*10)/10).toFixed(1); }
+  function recalc(){
+    var t = {1:[], 2:[]};
+    selects.forEach(function(s){
+      var v = parseFloat(s.value);
+      var li = s.closest(".crit").querySelectorAll(".bands li");
+      Array.prototype.forEach.call(li, function(row){
+        row.classList.toggle("hit", String(v) === row.getAttribute("data-band"));
+      });
+      if (!isNaN(v)) t[parseInt(s.getAttribute("data-task"),10)].push(v);
+    });
+    var b1 = t[1].length === 4 ? half(t[1].reduce(function(a,c){return a+c;},0) / 4) : null;
+    var b2 = t[2].length === 4 ? half(t[2].reduce(function(a,c){return a+c;},0) / 4) : null;
+    document.getElementById("t1band").textContent = b1 === null ? "\u2014" : fmt(b1);
+    document.getElementById("t2band").textContent = b2 === null ? "\u2014" : fmt(b2);
+    var overall = (b1 !== null && b2 !== null) ? half((b1 + 2 * b2) / 3) : null;
+    document.getElementById("overall").textContent = overall === null ? "\u2014" : fmt(overall);
+    var f = document.getElementById("formula");
+    if (overall === null){
+      f.innerHTML = "Choose a band for all eight criteria to see the result. Each task band is the average of its four criteria, rounded to the nearest half band. The overall writing band weights Task 2 twice as heavily as Task 1: (Task 1 + Task 2 &times; 2) &divide; 3, again rounded to the nearest half band.";
+    } else {
+      f.innerHTML = "Task 1 = " + fmt(b1) + " &nbsp;&middot;&nbsp; Task 2 = " + fmt(b2) + " &nbsp;&middot;&nbsp; (" + fmt(b1) + " + 2 &times; " + fmt(b2) + ") &divide; 3 = " + fmt((b1 + 2*b2)/3) + " &rarr; <b>Band " + fmt(overall) + "</b>. Both task bands and the overall band are rounded to the nearest half band.";
+    }
+    save();
+  }
+  selects.forEach(function(s){ s.addEventListener("change", recalc); });
+
+  /* ---------------- writing boxes ---------------- */
+  var a1 = document.getElementById("ans1"), a2 = document.getElementById("ans2");
+  var n1 = document.getElementById("c1"), n2 = document.getElementById("c2");
+  var notes = document.getElementById("notes");
+  var KEY = "ielts-writing-placement-v1";
+
+  function words(v){ v = v.trim(); return v ? v.split(/\s+/).length : 0; }
+  function upd(){
+    var w1 = words(a1.value), w2 = words(a2.value);
+    n1.textContent = w1 + " words" + (w1 >= 150 ? " \u2713" : "");
+    n2.textContent = w2 + " words" + (w2 >= 250 ? " \u2713" : "");
+    n1.className = "count" + (w1 >= 150 ? " good" : "");
+    n2.className = "count" + (w2 >= 250 ? " good" : "");
+  }
+  var saveT = null;
+  function save(){
+    clearTimeout(saveT);
+    saveT = setTimeout(function(){
+      try {
+        var bands = {};
+        selects.forEach(function(s){ bands[s.getAttribute("data-task") + s.getAttribute("data-key")] = s.value; });
+        localStorage.setItem(KEY, JSON.stringify({
+          a1: a1.value, a2: a2.value, notes: notes.value, bands: bands,
+          opt: document.getElementById("tabA").getAttribute("aria-selected") === "true" ? "A" : "B",
+          at: Date.now()
+        }));
+        var d = new Date();
+        var stamp = "Saved on this device at " + d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+        document.getElementById("s1").textContent = stamp;
+        document.getElementById("s2").textContent = stamp;
+      } catch (e) {}
+    }, 400);
+  }
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){
+      var st = JSON.parse(raw);
+      if (st.a1) a1.value = st.a1;
+      if (st.a2) a2.value = st.a2;
+      if (st.notes) notes.value = st.notes;
+      if (st.bands) selects.forEach(function(s){
+        var k = s.getAttribute("data-task") + s.getAttribute("data-key");
+        if (st.bands[k]) s.value = st.bands[k];
+      });
+      if (st.opt === "B") pickOption("B");
+    }
+  } catch (e) {}
+  [a1, a2, notes].forEach(function(el){ el.addEventListener("input", function(){ upd(); save(); }); });
+  upd(); recalc();
+
+  /* ---------------- Task 1 option tabs ---------------- */
+  function pickOption(which){
+    var A = which === "A";
+    document.getElementById("tabA").setAttribute("aria-selected", A ? "true" : "false");
+    document.getElementById("tabB").setAttribute("aria-selected", A ? "false" : "true");
+    document.getElementById("panelA").hidden = !A;
+    document.getElementById("panelB").hidden = A;
+  }
+  document.getElementById("tabA").addEventListener("click", function(){ pickOption("A"); save(); });
+  document.getElementById("tabB").addEventListener("click", function(){ pickOption("B"); save(); });
+
+  /* ---------------- timer ---------------- */
+  var LIMIT = {1: 20 * 60, 2: 40 * 60};
+  var cur = 1, left = LIMIT[1], running = false, tick = null;
+  var clock = document.getElementById("clock");
+  var startBtn = document.getElementById("startBtn");
+  var pick1 = document.getElementById("pick1"), pick2 = document.getElementById("pick2");
+
+  function paint(){
+    var m = Math.floor(Math.abs(left) / 60), s = Math.abs(left) % 60;
+    clock.textContent = (left < 0 ? "-" : "") + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    clock.className = "clock" + (left < 0 ? " over" : (left <= 60 ? " warn" : ""));
+    document.title = (left < 0 ? "Time is up \u2014 " : clock.textContent + " \u2014 ") + "IELTS Academic Writing";
+  }
+  function stop(){ running = false; clearInterval(tick); tick = null; startBtn.textContent = "Start"; }
+  function run(){
+    if (running) { stop(); return; }
+    if (left <= 0) left = LIMIT[cur];
+    running = true; startBtn.textContent = "Pause";
+    tick = setInterval(function(){
+      left--; paint();
+      if (left === -1){ stop(); left = 0; paint(); alert("Time is up for Task " + cur + ". Stop writing and move to the next task, or mark your work."); }
+    }, 1000);
+  }
+  function choose(n){
+    stop();
+    cur = n; left = LIMIT[n];
+    pick1.setAttribute("aria-pressed", n === 1 ? "true" : "false");
+    pick2.setAttribute("aria-pressed", n === 2 ? "true" : "false");
+    paint();
+  }
+  startBtn.addEventListener("click", run);
+  document.getElementById("resetBtn").addEventListener("click", function(){ stop(); left = LIMIT[cur]; paint(); });
+  pick1.addEventListener("click", function(){ choose(1); });
+  pick2.addEventListener("click", function(){ choose(2); });
+  paint();
+
+  /* ---------------- copy / download ---------------- */
+  function flash(el, msg){ el.textContent = msg; setTimeout(function(){ el.textContent = ""; }, 2600); }
+  function copyText(text, el){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash(el, "Copied. Paste it into a message to Dr. Mohamed Hamdy."); },
+        function(){ legacyCopy(text, el); });
+    } else { legacyCopy(text, el); }
+  }
+  function legacyCopy(text, el){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); flash(el, "Copied. Paste it into a message to Dr. Mohamed Hamdy."); }
+    catch (e) { flash(el, "Copy did not work in this browser. Select the text and copy it by hand."); }
+    document.body.removeChild(ta);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-copy");
+      var el = document.getElementById(id === "ans1" ? "s1" : "s2");
+      var txt = document.getElementById(id).value.trim();
+      if (!txt) { flash(el, "There is nothing written yet."); return; }
+      copyText(txt, el);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-clear]"), function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-clear");
+      var el = document.getElementById(id);
+      if (!el.value.trim() || confirm("Clear this answer? It cannot be undone.")){
+        el.value = ""; upd(); save();
+      }
+    });
+  });
+  function optionLabel(){
+    return document.getElementById("tabA").getAttribute("aria-selected") === "true"
+      ? "Option A \u2014 line graph (household internet access)"
+      : "Option B \u2014 process diagram (river water to households)";
+  }
+  function both(){
+    var w1 = words(a1.value), w2 = words(a2.value);
+    return "IELTS Academic Writing \u2014 placement test\n" +
+      "Student: ______________________    Date: " + new Date().toLocaleDateString() + "\n\n" +
+      "TASK 1 (" + optionLabel() + ")\nWord count: " + w1 + "\n\n" + (a1.value.trim() || "[not answered]") + "\n\n" +
+      "TASK 2 (essay)\nWord count: " + w2 + "\n\n" + (a2.value.trim() || "[not answered]") + "\n";
+  }
+  document.getElementById("copyAll").addEventListener("click", function(){
+    copyText(both(), document.getElementById("sendState"));
+  });
+  document.getElementById("downloadAll").addEventListener("click", function(){
+    try {
+      var blob = new Blob([both()], {type:"text/plain;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ielts-writing-placement-answers.txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      flash(document.getElementById("sendState"), "Downloaded. Send the file or its text to Dr. Mohamed Hamdy.");
+    } catch (e) {
+      flash(document.getElementById("sendState"), "This browser blocked the download. Use Copy both answers instead.");
+    }
+  });
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  document.getElementById("resetBands").addEventListener("click", function(){
+    selects.forEach(function(s){ s.value = ""; });
+    recalc();
+  });
+})();
+</script>
+</body>
+</html>
