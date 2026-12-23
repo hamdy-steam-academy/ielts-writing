@@ -187,7 +187,7 @@
   <div class="wrap">
     <p class="eyebrow">Writing placement test</p>
     <h1>IELTS Academic Writing<br>Placement Test</h1>
-    <p class="lede">One full writing paper under exam conditions: a 20-minute report on visual data and a 40-minute discursive essay, followed by a marking sheet built on the four official IELTS writing criteria.</p>
+    <p class="lede">Timed IELTS writing practice: complete the Task 1 form your teacher assigns, then write a 40-minute Task 2 essay. Finish with a marking sheet based on the four official IELTS writing criteria.</p>
     <div class="chips">
       <span class="chip">60 minutes</span>
       <span class="chip">Task 1 &middot; 20 min &middot; 150+ words</span>
@@ -216,7 +216,7 @@
     <h2 id="howto">How to take this test</h2>
     <p class="sub">Sit it in one go, without a dictionary or help. Write straight into the boxes below.</p>
     <ol class="steps">
-      <li><b>Task 1 &mdash; 20 minutes.</b> Write at least 150 words. Choose one option (a line graph or a process diagram), summarise the main features and make comparisons where they matter.</li>
+      <li><b>Task 1 &mdash; 20 minutes.</b> Write at least 150 words. Complete the form your teacher assigns: Form A (line graph) or Form B (process diagram). Summarise the main features and make comparisons where they matter.</li>
       <li><b>Task 2 &mdash; 40 minutes.</b> Write at least 250 words. Give a clear position and support it with reasons and examples.</li>
       <li><b>Use the timer.</b> Pick the task, press Start, and stop writing when the clock reaches zero. You may go back to Task 1 only if you finish Task 2 early.</li>
       <li><b>Send your work.</b> Press <em>Copy both answers</em> or <em>Download answers</em> at the end and send the text to Dr.&nbsp;Mohamed Hamdy for marking.</li>
@@ -227,11 +227,13 @@
   <section class="card" aria-labelledby="task1">
     <p class="kicker">Writing Task 1 &middot; 20 minutes &middot; 150+ words</p>
     <h2 id="task1">Task 1 &mdash; Report on visual data</h2>
-    <p class="sub">You should spend about 20 minutes on this task. Choose <b>one</b> of the two options below.</p>
+    <p class="sub">Spend about 20 minutes on this task. Complete the form assigned by your teacher.</p>
 
-    <div class="tabs" role="tablist" aria-label="Task 1 options">
-      <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA">Option A &middot; Line graph</button>
-      <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB">Option B &middot; Process diagram</button>
+    <p class="sub"><strong>Your teacher will tell you which form to do.</strong></p>
+
+    <div class="tabs" role="tablist" aria-label="Task 1 forms">
+      <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA">Form A &middot; line graph</button>
+      <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB">Form B &middot; process diagram</button>
     </div>
 
     <div class="panel" id="panelA" role="tabpanel" aria-labelledby="tabA">
@@ -669,9 +671,9 @@
     });
   });
   function optionLabel(){
-    return document.getElementById("tabA").getAttribute("aria-selected") === "true"
-      ? "Option A \u2014 line graph (household internet access)"
-      : "Option B \u2014 process diagram (river water to households)";
+    return document.getElementById('tabA').getAttribute('aria-selected') === 'true'
+      ? 'Form A: line graph (household internet access)'
+      : 'Form B: process diagram (river water to households)';
   }
   function both(){
     var w1 = words(a1.value), w2 = words(a2.value);
