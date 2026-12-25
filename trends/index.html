@@ -59,7 +59,7 @@ header.hero p.sub{color:var(--muted);max-width:640px;margin:14px auto 0;font-siz
 .metachip b{color:var(--gold-soft)}
 
 /* ---------- sections ---------- */
-section{padding:34px 0}
+section{padding:34px 0;scroll-margin-top:64px}
 .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
 .sec-num{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
   font-weight:700;color:#0a1a30;background:linear-gradient(150deg,var(--gold-soft),var(--gold));box-shadow:0 6px 18px rgba(227,178,60,.22)}
@@ -647,6 +647,7 @@ function buildChart(){
       s.push('</g>');
       var dy=CH.W<600?(se.dy<0?-12:16):se.dy,dx=0;
       if(si===2&&i===0){dx=CH.W<600?18:24;dy=-6;}
+      if(i===0&&si!==2){dx=CH.W<600?10:14;}
       s.push('<text x="'+(cx+dx)+'" y="'+(cy+dy)+'" fill="'+se.color+'" font-size="'+CH.fsVal+'" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif" pointer-events="none">'+v+'%</text>');
     });
   });
