@@ -270,6 +270,8 @@ footer .sig{color:var(--gold-soft);font-size:1rem;letter-spacing:.06em;margin-bo
 .pi-sent{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:.98rem;color:#dbe6f5}
 .pi-delta{font-size:.85rem}
 .num{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+.pi-note{margin-top:6px;font-size:.8rem;color:var(--gold-soft);background:rgba(227,178,60,.08);border:1px solid rgba(227,178,60,.25);border-radius:10px;padding:7px 10px}
+.dur.sel{background:linear-gradient(150deg,var(--gold-soft),var(--gold));color:#0a1a30;border-color:var(--gold)}
 .up{color:#79dcb4}.down{color:#f3a79f}.flat{color:var(--gold-soft)}
 .pt{cursor:pointer}
 .pt:hover circle{stroke-width:3}
@@ -347,6 +349,8 @@ footer .sig{color:var(--gold-soft);font-size:1rem;letter-spacing:.06em;margin-bo
         <div class="btnrow">
           <button class="btn" id="btnStart">ابدأ</button>
           <button class="btn ghost" id="btnReset">تصفير</button>
+          <button class="btn ghost dur" data-min="10">١٠ دقايق</button>
+          <button class="btn ghost dur sel" data-min="20">٢٠ دقيقة</button>
         </div>
         <div class="wc" id="wc">0 كلمة</div>
       </div>
@@ -486,11 +490,11 @@ footer .sig{color:var(--gold-soft);font-size:1rem;letter-spacing:.06em;margin-bo
 "use strict";
 
 /* ---------- data ---------- */
-var YEARS=[2000,2004,2008,2012,2016,2020];
+var YEARS=[2000,2005,2010,2015,2020];
 var SERIES=[
-  {name:"Australia",color:"#e3b23c",vals:[34,52,68,79,86,90],dy:-13},
-  {name:"Brazil",   color:"#2fa79b",vals:[3,10,24,39,62,81],dy:-13},
-  {name:"India",    color:"#7fa8d9",vals:[1,3,7,13,25,43],dy:19}
+  {name:"Australia",color:"#e3b23c",vals:[50,65,75,85,100],dy:-13,approx:[0,0,0,0,0]},
+  {name:"Brazil",   color:"#2fa79b",vals:[15,30,50,70,75],dy:-13,approx:[0,1,1,1,0]},
+  {name:"India",    color:"#7fa8d9",vals:[0,5,15,25,50],dy:19,approx:[0,0,0,0,0]}
 ];
 var TOTAL_TASKS=26;
 var state={chartPts:{},vocab:0,sentences:0,grammar:0,points:{}};
@@ -510,13 +514,13 @@ function updateProgress(){
 
 /* ---------- lesson plan ---------- */
 var PLAN=[
-  {t:"7:00 – 7:05",h:"الافتتاح والهدف",d:"5.0 دلوقتي، والهدف 6.0 في ٤–٦ أسابيع. الباند الكلي متوسط أربعة معايير، مش معيار واحد.",g:"٥ د"},
-  {t:"7:05 – 7:15",h:"خريطة نقاط الضعف",d:"الأربعة معايير: الدرجة الحالية، الهدف، الخطوة الجاية، وقياسها الحصة الجاية.",g:"١٠ د"},
-  {t:"7:15 – 7:25",h:"اقرأ الرسم",d:"الطالب يدوس على النقط ويقول البلد والسنة والرقم بصوته قبل ما يشوف الإجابة.",g:"١٠ د"},
-  {t:"7:25 – 7:35",h:"المفردات",d:"٨ أشكال اتجاه، وكل كلمة تتحط على شكلها — ده اللي بيحوّل «rocket to 100 proportion» لـ «surged».",g:"١٠ د"},
-  {t:"7:35 – 7:45",h:"ركّب الجملة",d:"جمل الإجابة النموذجية نفسها، والطالب يرتبها بنفسه.",g:"١٠ د"},
-  {t:"7:45 – 7:55",h:"الجرامر",d:"٨ أسئلة من أخطائه هو: a/an، حروف الجر، الماضي البسيط، whereas بدل however المكررة.",g:"١٠ د"},
-  {t:"7:55 – 8:00",h:"بداية الكتابة",d:"يبدأ التمرين النهائي ويكمّل ٢٠ دقيقة كواجب، وتصححه أول ٥ دقايق الحصة الجاية.",g:"٥ د + واجب"}
+  {t:"7:00 – 7:05",h:"افتتاحية وتشخيص",d:"هدف الحصة: من 5.0 لـ 6.0. الباند الكلي متوسط أربعة معايير، والأولوية للجرامر لأنه الأقل.",g:"٥ د"},
+  {t:"7:05 – 7:17",h:"مقاله جملة جملة",d:"كل جملة من مقاله: الغلطة، والمعيار اللي بتقع تحته، والصح. ده قلب الحصة.",g:"١٢ د"},
+  {t:"7:17 – 7:27",h:"الـ overview",d:"أعلى بلد، أقل بلد، وأكبر تغيير — سطرين من غير أرقام. قسم «اقرأ الرسم» بيساعد.",g:"١٠ د"},
+  {t:"7:27 – 7:37",h:"مفردات الاتجاهات",d:"٨ أشكال: rise / climb / surge / plateau / dip / fluctuate / peak / decline، وكل كلمة على شكلها.",g:"١٠ د"},
+  {t:"7:37 – 7:47",h:"المقارنة + الجرامر",d:"whereas و while بدل however المكررة، وa/an وحروف الجر والماضي البسيط من أخطائه.",g:"١٠ د"},
+  {t:"7:47 – 7:57",h:"تمرين بمؤقت ١٠ دقايق",d:"مقدمة + overview على نفس الرسم. اختار «١٠ دقايق» في مؤقت التمرين النهائي.",g:"١٠ د"},
+  {t:"7:57 – 8:00",h:"خلاصة وواجب وهدف",d:"التاسك الكامل ٢٠ دقيقة واجب، والقياس الحصة الجاية بالأرقام المكتوبة في كل معيار.",g:"٣ د"}
 ];
 (function renderPlan(){
   var box=$("timeline");
@@ -553,15 +557,15 @@ var CRIT=[
       "تعبيرات غلط: <span class='quote'>came less place</span> · <span class='quote'>rocket to 100 proportion</span>.",
       "مفيش أفعال اتجاه خالص (rise / surge / plateau) — ودي أهم مفردات Task 1."],
   steps:["٨ أفعال اتجاه + ٤ ظروف: sharply · steadily · gradually · slightly.",
-         "لغة النسب: <b>stood at 34% · rose to 90% · an increase of 21 percentage points</b>.",
+         "لغة النسب: <b>stood at 50% · rose to 100% · an increase of 60 percentage points</b>.",
          "قاعدة: لو مش متأكد من Spelling كلمة، استخدم كلمة تعرفها — كلمة صح بسيطة أحسن من كلمة غلط فخمة."],
   measure:"الحصة الجاية: نتيجة قسم المفردات النهاردة (المستهدف ٨/٨) + عدد أفعال الاتجاه المستخدمة صح في المقال (المستهدف ٥ على الأقل)."},
  {en:"Grammatical Range &amp; Accuracy",ar:"القواعد ودقتها — الأولوية",now:"4.5",tgt:"5.5",prio:true,
   ev:["a/an غلط: <span class='quote'>a increase</span> · <span class='quote'>an steady rise</span> — القاعدة بالصوت مش بالحرف.",
       "حروف الجر مع الزمن والأرقام: السنة بحرف جر غلط، والنسبة من غير <b>at</b>.",
       "الماضي البسيط: <span class='quote'>was increase</span> · <span class='quote'>rised</span> بدل <b>rose</b>."],
-  steps:["a/an بالصوت: <b>a</b> steady rise · <b>an</b> increase · <b>an</b> 81% increase.",
-         "الزمن والأرقام: <b>in 2000 · from 2000 to 2020 · by 2020 · at 34%</b>.",
+  steps:["a/an بالصوت: <b>a</b> steady rise · <b>an</b> increase · <b>a</b> 50% rise.",
+         "الزمن والأرقام: <b>in 2000 · from 2000 to 2020 · by 2020 · at 50%</b>.",
          "الماضي البسيط: rise→rose · fall→fell · grow→grew · double→doubled · stay→stayed."],
   measure:"الحصة الجاية: ٨/٨ في قسم الجرامر + عدد الأخطاء لكل ١٠٠ كلمة في المقال الجاي (المستهدف ٦ أو أقل)."}
 ];
@@ -647,9 +651,11 @@ function buildChart(){
       s.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+CH.r+'" fill="#0b1b34" stroke="'+se.color+'" stroke-width="2.4"/>');
       s.push('</g>');
       var dy=CH.W<600?(se.dy<0?-12:16):se.dy,dx=0;
+      var ap=!!(se.approx&&se.approx[i]);
       if(si===2&&i===0){dx=CH.W<600?18:24;dy=-6;}
       if(i===0&&si!==2){dx=CH.W<600?10:14;}
-      s.push('<text x="'+(cx+dx)+'" y="'+(cy+dy)+'" fill="'+se.color+'" font-size="'+CH.fsVal+'" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif" pointer-events="none">'+v+'%</text>');
+      if(v>=98){dy=CH.W<600?17:19;}
+      s.push('<text x="'+(cx+dx)+'" y="'+(cy+dy)+'" fill="'+se.color+'" font-size="'+CH.fsVal+'" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif" pointer-events="none">'+(ap?"≈":"")+v+'%</text>');
     });
   });
   s.push('</svg>');
@@ -674,19 +680,23 @@ window.addEventListener("resize",function(){
 
 function showPoint(si,i){
   var se=SERIES[si],v=se.vals[i],yr=YEARS[i];
+  var ap=!!(se.approx&&se.approx[i]);
   var prev=i>0?se.vals[i-1]:null;
+  var prevAp=i>0&&se.approx&&se.approx[i-1];
   var diff=prev==null?null:v-prev;
   var cls="flat",arrow="•",txt="أول نقطة في الرسم";
   if(diff!=null){
-    if(diff>0){cls="up";arrow="▲";txt="<span class='num'>+"+diff+"</span> نقطة مئوية عن "+YEARS[i-1];}
-    else if(diff<0){cls="down";arrow="▼";txt="<span class='num'>"+diff+"</span> نقطة مئوية عن "+YEARS[i-1];}
+    var dtxt=((ap||prevAp)?"≈":"")+Math.abs(diff);
+    if(diff>0){cls="up";arrow="▲";txt="<span class='num'>+"+dtxt+"</span> نقطة مئوية عن "+YEARS[i-1];}
+    else if(diff<0){cls="down";arrow="▼";txt="<span class='num'>-"+dtxt+"</span> نقطة مئوية عن "+YEARS[i-1];}
     else{cls="flat";arrow="=";txt="من غير تغيير عن "+YEARS[i-1];}
   }
+  var note=ap?'<div class="pi-note">رقم تقديري (interpolated) — مش من البيانات الأصلية، فمينفعش يُستخدم كرقم مؤكد في الإجابة.</div>':"";
   $("pointInfo").innerHTML=
     '<div class="pi-in"><div class="pi-top"><span class="pi-country" style="color:'+se.color+'">'+se.name+'</span>'+
-    '<span class="pi-year">'+yr+'</span><span class="pi-val">'+v+'%</span></div>'+
-    '<div class="pi-sent">'+v+'% of households in '+se.name+' had internet access in '+yr+'.</div>'+
-    '<div class="pi-delta '+cls+'">'+arrow+' '+txt+'</div></div>';
+    '<span class="pi-year">'+yr+'</span><span class="pi-val">'+(ap?"≈":"")+v+'%</span></div>'+
+    '<div class="pi-sent">'+(ap?"approximately ":"")+v+'% of households in '+se.name+' had internet access in '+yr+'.</div>'+
+    '<div class="pi-delta '+cls+'">'+arrow+' '+txt+'</div>'+note+'</div>';
   var key=si+"-"+i;
   if(!state.chartPts[key]&&Object.keys(state.chartPts).length<5){
     state.chartPts[key]=1;updateProgress();
@@ -697,19 +707,19 @@ updateProgress();
 /* ---------- vocabulary: trend shapes ---------- */
 var VSHAPES=[
  {k:"rise",poly:"8,44 92,12",
-  why:"<b>rise</b> = ارتفاع مستمر بخط واضح. زي الهند من 2000 لـ 2016: من 1% لـ 25%."},
+  why:"<b>rise</b> = ارتفاع مستمر بخط واضح. زي الهند من 2000 لـ 2015: من 0% لـ 25%."},
  {k:"climb",poly:"8,44 30,40 30,34 52,34 52,26 74,26 74,18 92,18",
-  why:"<b>climb</b> = ارتفاع بطيء وتدريجي (منحدر خفيف). زي أستراليا من 2016 لـ 2020: من 86% لـ 90%."},
+  why:"<b>climb</b> = ارتفاع بطيء وتدريجي (سلّم صغير كل فترة). زي أستراليا من 2000 لـ 2010: من 50% لـ 75%."},
  {k:"surge",poly:"8,46 30,42 55,30 92,6",
-  why:"<b>surge</b> = ارتفاع حاد وسريع. زي البرازيل من 2012 لـ 2020: من 39% لـ 81% — ده اللي كان مكتوب عنه «rocket to 100 proportion»."},
+  why:"<b>surge</b> = ارتفاع حاد وسريع. زي الهند من 2015 لـ 2020: من 25% لـ 50% — اتضاعفت في خمس سنين. ده اللي كان مكتوب عنه «rocket to 100 proportion»."},
  {k:"plateau",poly:"8,44 38,20 62,17 92,16",
-  why:"<b>plateau</b> = يطلع الأول وبعدين يثبت. زي أستراليا بعد 2016: 86% ← 90% في أربع سنين، أي ثبات تقريباً."},
+  why:"<b>plateau</b> = يطلع الأول وبعدين يثبت. زي البرازيل بعد 2015: من حوالي 70% لـ 75% في خمس سنين — شبه ثابتة."},
  {k:"dip",poly:"8,32 30,30 46,40 62,29 92,26",
   why:"<b>dip</b> = نزلة صغيرة وبعدها رجوع للطلوع. مش موجود في رسم النهاردة، بس بيظهر كتير في Task 1."},
  {k:"fluctuate",poly:"8,34 24,18 40,32 56,16 72,30 92,24",
   why:"<b>fluctuate</b> = يطلع وينزل ويطلع تاني بشكل متقلب. كمان مش في الرسم ده، وبيتقاس عليه درجة Lexical."},
  {k:"peak",poly:"8,44 34,14 52,10 70,22 92,40",
-  why:"<b>peak</b> = يوصل لأعلى نقطة وبعدين ينزل. أعلى نقطة في الرسم كله 90% (أستراليا 2020) — دي الـ peak."},
+  why:"<b>peak</b> = يوصل لأعلى نقطة وبعدين ينزل. أعلى نقطة في الرسم كله 100% (أستراليا 2020) — دي الـ peak."},
  {k:"decline",poly:"8,12 92,44",
   why:"<b>decline</b> = نزول مستمر. مفيش بلد في الرسم بينزل، بس ده الشكل اللي هتوصفه لو ظهر خط نازل."}
 ];
@@ -765,15 +775,15 @@ var VSHAPES=[
 
 /* ---------- sentence building ---------- */
 var SENTS=[
- {en:"In 2000, 34% of Australian households were connected, compared with 3% in Brazil and just 1% in India.",
+ {en:"In 2000, 50% of Australian households were connected, compared with 15% in Brazil and none in India.",
   hint:"ابدأ بالسنة، وبعدين البلد، وبعدين الرقم. المقارنة بتيجي في آخر الجملة."},
- {en:"Australia's figure then climbed steadily to 68% in 2008 and reached 90% by 2020.",
+ {en:"Australia's figure then climbed steadily to 75% in 2010 and reached 100% by 2020.",
   hint:"اسم البلد، وبعده <span class='ltr-inline'>climbed steadily</span>، وبعدين الرقم والسنة، وفي الآخر <span class='ltr-inline'>by 2020</span>."},
- {en:"Brazil, by contrast, grew far faster after 2008, surging from 24% to 62% in 2016 and to 81% at the end of the period.",
+ {en:"Brazil, by contrast, grew far faster after 2000, rising from 15% to 75% at the end of the period.",
   hint:"<span class='ltr-inline'>by contrast</span> بتيجي جوه الجملة بين فاصلتين، مش في أول سطر لوحدها."},
- {en:"India's growth was slower, rising from 1% to 25% in 2016 before almost doubling to 43% in 2020.",
-  hint:"growth كان أبطأ، والجملة بتحدد المدى الزمني بـ <span class='ltr-inline'>before</span>."},
- {en:"As a result, the gap between Brazil and Australia narrowed from 31 percentage points in 2000 to only 9 in 2020.",
+ {en:"India's growth was slow at first, rising from 0% to 25% in 2015 before doubling to 50% in 2020.",
+  hint:"growth كان بطيء في الأول، والجملة بتحدد المدى الزمني بـ <span class='ltr-inline'>before</span>."},
+ {en:"As a result, the gap between Brazil and Australia narrowed from 35 percentage points in 2000 to 25 in 2020.",
   hint:"<span class='ltr-inline'>as a result</span> + الفجوة + <span class='ltr-inline'>from … to …</span> + <span class='ltr-inline'>percentage points</span>."}
 ];
 (function sentences(){
@@ -847,26 +857,26 @@ var GRAM=[
  {q:"Australia saw <span class='blank'>___</span> steady rise in internet access between 2000 and 2020.",
   o:["a","an","the","(no article)"],a:0,
   why:"<b>steady</b> بتبدأ بصوت ساكن /s/ فبتاخد <b>a</b>. القاعدة بالصوت مش بالحرف — دي نفس غلطة «an steady rise»."},
- {q:"There was <span class='blank'>___</span> increase of 21 percentage points in Brazil.",
+ {q:"There was <span class='blank'>___</span> increase of 60 percentage points in Brazil between 2000 and 2020.",
   o:["a","an","the","(no article)"],a:1,
   why:"<b>increase</b> بتبدأ بصوت متحرك /ɪ/ → <b>an increase</b>. اللي في مقاله: «a increase»."},
- {q:"The figure for India rose <span class='blank'>___</span> 1% in 2000 <span class='blank'>___</span> 43% in 2020.",
+ {q:"The figure for India rose <span class='blank'>___</span> 0% in 2000 <span class='blank'>___</span> 50% in 2020.",
   o:["from … to","from … at","in … to","at … to"],a:0,
   why:"<b>from … to …</b> هي اللي بتوصف المدى: من رقم لرقم، ومن سنة لسنة."},
- {q:"<span class='blank'>___</span> 2020, the proportion in Australia had reached 90%.",
+ {q:"<span class='blank'>___</span> 2020, the proportion in Australia had reached 100%.",
   o:["In","On","By","At"],a:2,
   why:"<b>by 2020</b> = بحلول ٢٠٢٠. أما <b>in 2020</b> فمعناها في السنة نفسها — الاتنين صح لكن المعنى مختلف."},
- {q:"In 2000, the figure for Australia stood <span class='blank'>___</span> 34%.",
+ {q:"In 2000, the figure for Australia stood <span class='blank'>___</span> 50%.",
   o:["in","at","on","of"],a:1,
-  why:"<b>stood at + رقم</b>. النسبة دايمًا بعد <b>at</b>: stood at 34% · peaked at 90%."},
+  why:"<b>stood at + رقم</b>. النسبة دايمًا بعد <b>at</b>: stood at 50% · peaked at 100%."},
  {q:"Between 2000 and 2020, the percentage of Brazilian households <span class='blank'>___</span> sharply.",
   o:["was increase","rised","rose","is increased"],a:2,
   why:"الماضي البسيط من <b>rise</b> هو <b>rose</b> (فعل شاذ). «rised» مش موجودة أصلاً، و«was increase» فيها مفيش فعل أصلي."},
- {q:"Australia's rate climbed steadily, <span class='blank'>___</span> Brazil's grew much faster.",
+ {q:"Australia's rate climbed steadily, <span class='blank'>___</span> Brazil's grew much faster after 2000.",
   o:["however","whereas","on the other hand","moreover"],a:1,
   why:"<b>whereas</b> بتربط جملتين في نفس السطر. <b>however</b> و<b>on the other hand</b> بيفتحوا جملة جديدة — وإنت كنت مكررهم في نفس المقال."},
  {q:"Which sentence is correct?",
-  o:["Brazil allustrated a sharp rise in 2012.","Brazil showed a sharp rise in 2012.","Brazil came less place than India.","Brazil rocketed to 100 proportion."],a:1,
+  o:["Brazil allustrated a sharp rise in 2010.","Brazil showed a sharp rise in 2010.","Brazil came less place than India.","Brazil rocketed to 100 proportion."],a:1,
   why:"<b>allustrate</b> مش كلمة (الصح illustrate) · <b>came less place</b> مش إنجليزي · <b>100 proportion</b> المفروض 100% أو the highest proportion. أبسط جملة صح أحسن من كلمة فخمة غلط."}
 ];
 (function grammar(){
@@ -904,17 +914,17 @@ var GRAM=[
 /* ---------- writing task ---------- */
 var MODEL=[
  [{fn:"intro",t:"The line graph illustrates the percentage of households with internet access in Australia, Brazil and India between 2000 and 2020."}],
- [{fn:"over",t:"Overall, access expanded in all three countries, but Australia remained the highest throughout, while India stayed the lowest and Brazil was the only country that came close to closing the gap."}],
- [{fn:"data",t:"In 2000, 34% of Australian households were connected, compared with 3% in Brazil and just 1% in India."}],
- [{fn:"data",t:"Australia's figure then climbed steadily to 68% in 2008 and reached 90% by 2020."}],
- [{fn:"data",t:"By 2020, internet access had become almost universal in Australia, with nine out of ten households connected."}],
- [{fn:"link",t:"Brazil, by contrast, "},{fn:"comp",t:"grew far faster after 2008, surging from 24% to 62% in 2016 and to 81% at the end of the period."}],
- [{fn:"data",t:"India's growth was slower, rising from 1% to 25% in 2016 before almost doubling to 43% in 2020."}],
- [{fn:"link",t:"As a result, "},{fn:"comp",t:"the gap between Brazil and Australia narrowed from 31 percentage points in 2000 to only 9 in 2020, whereas the difference between Australia and India widened from 33 points to 47."}]
+ [{fn:"over",t:"Overall, access expanded in all three countries, but Australia remained the highest throughout, while India stayed the lowest, although its growth was the fastest in the final five years."}],
+ [{fn:"data",t:"In 2000, half of all Australian households were connected, compared with 15% in Brazil and none at all in India."}],
+ [{fn:"data",t:"Australia's figure then climbed steadily, reaching 75% in 2010 and touching 100% by 2020, a rise of 50 percentage points."}],
+ [{fn:"data",t:"By 2020, internet access had become universal in Australia, with every household connected."}],
+ [{fn:"link",t:"Brazil, by contrast, "},{fn:"comp",t:"grew much faster after 2000, rising from 15% to 75% at the end of the period."}],
+ [{fn:"data",t:"India's growth was slow at first, climbing from 0% to 25% in 2015 before doubling to 50% in 2020."}],
+ [{fn:"link",t:"As a result, "},{fn:"comp",t:"the gap between Brazil and Australia narrowed from 35 percentage points in 2000 to 25 in 2020, whereas the difference between Australia and India remained unchanged at 50 points."}]
 ];
 var LEG=[["fn-intro","مقدمة (paraphrase)","#7fa8d9"],["fn-over","overview","#e3b23c"],["fn-data","رقم + سنة","#2fa79b"],["fn-comp","مقارنة","#d97a63"],["fn-link","رابط","#c8c8dc"]];
 (function writing(){
-  var secs=20*60,tick=null,running=false;
+  var DUR=20*60,secs=DUR,tick=null,running=false;
   var timerEl=$("timer"),essay=$("essay"),wcEl=$("wc");
   function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
   function paint(){
@@ -930,7 +940,7 @@ var LEG=[["fn-intro","مقدمة (paraphrase)","#7fa8d9"],["fn-over","overview",
     },1000);
   });
   $("btnReset").addEventListener("click",function(){
-    clearInterval(tick);running=false;secs=20*60;paint();
+    clearInterval(tick);running=false;secs=DUR;paint();
     $("btnStart").textContent="ابدأ";$("btnStart").disabled=false;
   });
   function countWords(t){
@@ -975,6 +985,16 @@ var LEG=[["fn-intro","مقدمة (paraphrase)","#7fa8d9"],["fn-over","overview",
     }
     card.hidden=!card.hidden;
     this.textContent=card.hidden?"أظهر الإجابة النموذجية":"اخفِ الإجابة النموذجية";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".dur"),function(b){
+    b.addEventListener("click",function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".dur"),function(x){x.classList.remove("sel");});
+      b.classList.add("sel");
+      DUR=parseInt(b.getAttribute("data-min"),10)*60;
+      secs=DUR;clearInterval(tick);running=false;
+      $("btnStart").textContent="ابدأ";$("btnStart").disabled=false;
+      paint();
+    });
   });
   paint();
 })();
