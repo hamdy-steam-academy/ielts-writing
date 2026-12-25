@@ -24,6 +24,7 @@ body{
   font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,Arial,sans-serif;
   font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%;
 }
+.ltr-inline{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Georgia,serif}
 .en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;unicode-bidi:isolate}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 .serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
@@ -41,7 +42,7 @@ a{color:var(--gold-soft)}
 .navchips a{flex:0 0 auto;font-size:.78rem;color:var(--muted);text-decoration:none;padding:5px 10px;
   border:1px solid rgba(159,178,204,.22);border-radius:999px;transition:.18s}
 .navchips a:hover{color:var(--gold-soft);border-color:rgba(227,178,60,.5)}
-.scorepill{font-size:.8rem;color:var(--gold);border:1px solid rgba(227,178,60,.35);
+.scorepill{direction:ltr;font-size:.8rem;color:var(--gold);border:1px solid rgba(227,178,60,.35);
   padding:4px 11px;border-radius:999px;white-space:nowrap;background:rgba(227,178,60,.07)}
 .progressline{height:3px;background:rgba(255,255,255,.06)}
 .progressline > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s ease}
@@ -609,59 +610,63 @@ var CRIT=[
 })();
 
 /* ---------- chart ---------- */
-var CH={W:880,H:470,padL:64,padR:26,padT:30,padB:56};
+function chartDims(){
+  var narrow=window.innerWidth<640;
+  if(narrow)return {W:420,H:430,padL:42,padR:14,padT:26,padB:46,fsAxis:11,fsVal:10.5,r:4.6,hit:15};
+  return {W:880,H:470,padL:64,padR:26,padT:30,padB:56,fsAxis:13,fsVal:12.5,r:5.5,hit:17};
+}
+var CH=chartDims();
 function X(i){return CH.padL+i*(CH.W-CH.padL-CH.padR)/(YEARS.length-1);}
 function Y(v){return CH.padT+(CH.H-CH.padT-CH.padB)*(1-v/100);}
-(function buildChart(){
+function buildChart(){
+  CH=chartDims();
   var s=[];
   s.push('<svg viewBox="0 0 '+CH.W+' '+CH.H+'" role="img" aria-label="Line graph: percentage of households with internet access, 2000 to 2020">');
-  s.push('<rect x="0" y="0" width="'+CH.W+'" height="'+CH.H+'" fill="none"/>');
-  /* grid + y labels */
   for(var v=0;v<=100;v+=20){
     var y=Y(v);
     s.push('<line x1="'+CH.padL+'" y1="'+y+'" x2="'+(CH.W-CH.padR)+'" y2="'+y+'" stroke="rgba(255,255,255,.08)" stroke-width="1"/>');
-    s.push('<text x="'+(CH.padL-12)+'" y="'+(y+4.5)+'" fill="#8fa4c2" font-size="13" text-anchor="end" font-family="Segoe UI,sans-serif">'+v+'%</text>');
+    s.push('<text x="'+(CH.padL-8)+'" y="'+(y+CH.fsAxis*0.35)+'" fill="#8fa4c2" font-size="'+CH.fsAxis+'" text-anchor="end" font-family="Segoe UI,sans-serif">'+v+'%</text>');
   }
-  /* x axis + labels */
   s.push('<line x1="'+CH.padL+'" y1="'+Y(0)+'" x2="'+(CH.W-CH.padR)+'" y2="'+Y(0)+'" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>');
   YEARS.forEach(function(yr,i){
-    s.push('<text x="'+X(i)+'" y="'+(Y(0)+26)+'" fill="#a9bcd6" font-size="14" text-anchor="middle" font-family="Segoe UI,sans-serif">'+yr+'</text>');
+    s.push('<text x="'+X(i)+'" y="'+(Y(0)+CH.fsAxis*2)+'" fill="#a9bcd6" font-size="'+CH.fsAxis+'" text-anchor="middle" font-family="Segoe UI,sans-serif">'+yr+'</text>');
   });
-  s.push('<text x="'+CH.padL+'" y="16" fill="#8fa4c2" font-size="12" font-family="Segoe UI,sans-serif">% of households with internet access</text>');
-  s.push('<text x="'+(CH.W-CH.padR)+'" y="'+(CH.H-10)+'" fill="#8fa4c2" font-size="12" text-anchor="end" font-family="Segoe UI,sans-serif">Year</text>');
-  /* series */
-  SERIES.forEach(function(se,si){
+  s.push('<text x="'+CH.padL+'" y="'+(CH.padT-8)+'" fill="#8fa4c2" font-size="'+CH.fsAxis+'" font-family="Segoe UI,sans-serif">% of households with internet access</text>');
+  s.push('<text x="'+(CH.W-CH.padR)+'" y="'+(CH.H-6)+'" fill="#8fa4c2" font-size="'+CH.fsAxis+'" text-anchor="end" font-family="Segoe UI,sans-serif">Year</text>');
+  SERIES.forEach(function(se){
     var pts=se.vals.map(function(v,i){return X(i)+","+Y(v);}).join(" ");
-    s.push('<polyline points="'+pts+'" fill="none" stroke="'+se.color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>');
+    s.push('<polyline points="'+pts+'" fill="none" stroke="'+se.color+'" stroke-width="'+(CH.W<600?2.4:3)+'" stroke-linejoin="round" stroke-linecap="round"/>');
   });
-  /* points + labels */
   SERIES.forEach(function(se,si){
     se.vals.forEach(function(v,i){
       var cx=X(i),cy=Y(v);
       s.push('<g class="pt" data-s="'+si+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+se.name+' '+YEARS[i]+' '+v+' percent">');
-      s.push('<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="transparent"/>');
-      s.push('<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#0b1b34" stroke="'+se.color+'" stroke-width="2.6"/>');
+      s.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+CH.hit+'" fill="transparent"/>');
+      s.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+CH.r+'" fill="#0b1b34" stroke="'+se.color+'" stroke-width="2.4"/>');
       s.push('</g>');
-      s.push('<text x="'+cx+'" y="'+(cy+se.dy)+'" fill="'+se.color+'" font-size="12.5" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif" pointer-events="none">'+v+'%</text>');
+      var dy=CH.W<600?(se.dy<0?-12:16):se.dy;
+      s.push('<text x="'+cx+'" y="'+(cy+dy)+'" fill="'+se.color+'" font-size="'+CH.fsVal+'" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif" pointer-events="none">'+v+'%</text>');
     });
   });
   s.push('</svg>');
   $("chartBox").innerHTML=s.join("");
-  /* legend */
-  var lg=$("legend");
+  var lg=$("legend");lg.innerHTML="";
   SERIES.forEach(function(se){
     var sp=document.createElement("span");
     sp.innerHTML='<i style="background:'+se.color+'"></i>'+se.name;
     lg.appendChild(sp);
   });
-  /* interactions */
   var pts=$("chartBox").querySelectorAll(".pt");
   Array.prototype.forEach.call(pts,function(g){
     function pick(){showPoint(+g.getAttribute("data-s"),+g.getAttribute("data-i"));}
     g.addEventListener("click",pick);
     g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
   });
-})();
+}
+buildChart();
+window.addEventListener("resize",function(){
+  if(CH.W!==chartDims().W)buildChart();
+});
 
 function showPoint(si,i){
   var se=SERIES[si],v=se.vals[i],yr=YEARS[i];
@@ -689,7 +694,7 @@ updateProgress();
 var VSHAPES=[
  {k:"rise",poly:"8,44 92,12",
   why:"<b>rise</b> = ارتفاع مستمر بخط واضح. زي الهند من 2000 لـ 2016: من 1% لـ 25%."},
- {k:"climb",poly:"8,42 92,28",
+ {k:"climb",poly:"8,44 30,40 30,34 52,34 52,26 74,26 74,18 92,18",
   why:"<b>climb</b> = ارتفاع بطيء وتدريجي (منحدر خفيف). زي أستراليا من 2016 لـ 2020: من 86% لـ 90%."},
  {k:"surge",poly:"8,46 30,42 55,30 92,6",
   why:"<b>surge</b> = ارتفاع حاد وسريع. زي البرازيل من 2012 لـ 2020: من 39% لـ 81% — ده اللي كان مكتوب عنه «rocket to 100 proportion»."},
@@ -759,13 +764,13 @@ var SENTS=[
  {en:"In 2000, 34% of Australian households were connected, compared with 3% in Brazil and just 1% in India.",
   hint:"ابدأ بالسنة، وبعدين البلد، وبعدين الرقم. المقارنة بتيجي في آخر الجملة."},
  {en:"Australia's figure then climbed steadily to 68% in 2008 and reached 90% by 2020.",
-  hint:"climbed steadily + الرقم اللي وصلت له + by 2020."},
+  hint:"اسم البلد، وبعده <span class='ltr-inline'>climbed steadily</span>، وبعدين الرقم والسنة، وفي الآخر <span class='ltr-inline'>by 2020</span>."},
  {en:"Brazil, by contrast, grew far faster after 2008, surging from 24% to 62% in 2016 and to 81% at the end of the period.",
-  hint:"by contrast جوه الجملة بين فاصلتين، مش في أول سطر لوحدها."},
+  hint:"<span class='ltr-inline'>by contrast</span> بتيجي جوه الجملة بين فاصلتين، مش في أول سطر لوحدها."},
  {en:"India's growth was slower, rising from 1% to 25% in 2016 before almost doubling to 43% in 2020.",
-  hint:"growth كان أبطأ، والجملة بتحدد المدى الزمني بـ before."},
+  hint:"growth كان أبطأ، والجملة بتحدد المدى الزمني بـ <span class='ltr-inline'>before</span>."},
  {en:"As a result, the gap between Brazil and Australia narrowed from 31 percentage points in 2000 to only 9 in 2020.",
-  hint:"as a result + الفجوة + from … to … + percentage points."}
+  hint:"<span class='ltr-inline'>as a result</span> + الفجوة + <span class='ltr-inline'>from … to …</span> + <span class='ltr-inline'>percentage points</span>."}
 ];
 (function sentences(){
   var wrap=$("sentWrap");
