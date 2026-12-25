@@ -646,7 +646,7 @@ function buildChart(){
       s.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+CH.r+'" fill="#0b1b34" stroke="'+se.color+'" stroke-width="2.4"/>');
       s.push('</g>');
       var dy=CH.W<600?(se.dy<0?-12:16):se.dy,dx=0;
-      if(si===2&&i===0){dx=CH.W<600?16:22;dy=CH.W<600?4:5;}
+      if(si===2&&i===0){dx=CH.W<600?18:24;dy=-6;}
       s.push('<text x="'+(cx+dx)+'" y="'+(cy+dy)+'" fill="'+se.color+'" font-size="'+CH.fsVal+'" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif" pointer-events="none">'+v+'%</text>');
     });
   });
