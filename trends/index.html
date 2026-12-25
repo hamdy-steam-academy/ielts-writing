@@ -227,7 +227,7 @@ footer .sig{color:var(--gold-soft);font-size:1rem;letter-spacing:.06em;margin-bo
   border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:11px;margin-bottom:12px}
 .cc-head h3{font-size:1rem;direction:ltr;text-align:left}
 .cc-head .cc-ar{display:block;font-size:.76rem;color:var(--muted);direction:rtl;text-align:right;font-weight:400;margin-top:2px}
-.badges{display:flex;gap:6px;align-items:center;font-size:.78rem}
+.badges{display:flex;gap:6px;align-items:center;font-size:.78rem;direction:ltr}
 .b-now{background:rgba(226,104,95,.14);color:#f3a79f;border:1px solid rgba(226,104,95,.35);border-radius:999px;padding:2px 9px}
 .b-arrow{color:var(--muted)}
 .b-tgt{background:rgba(63,191,143,.14);color:#79dcb4;border:1px solid rgba(63,191,143,.35);border-radius:999px;padding:2px 9px}
@@ -466,6 +466,7 @@ footer .sig{color:var(--gold-soft);font-size:1rem;letter-spacing:.06em;margin-bo
 .model-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .model-text{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1rem;line-height:2.05;margin:0}
 .model-text span{border-radius:5px;padding:1px 3px}
+.model-text .msent{display:block;margin-bottom:8px}
 .fn-intro{background:rgba(127,168,217,.16);box-shadow:inset 0 -2px 0 rgba(127,168,217,.7)}
 .fn-over{background:rgba(227,178,60,.15);box-shadow:inset 0 -2px 0 rgba(227,178,60,.85)}
 .fn-data{background:rgba(47,167,155,.15);box-shadow:inset 0 -2px 0 rgba(47,167,155,.85)}
@@ -570,7 +571,7 @@ var CRIT=[
     var head=el("div","cc-head");
     head.innerHTML="<div><h3>"+c.en+"<span class='cc-ar'>"+c.ar+"</span></h3></div>"+
       "<div class='badges'>"+(c.prio?"<span class='prio-tag'>أولوية</span>":"")+
-      "<span class='b-now'>"+c.now+"</span><span class='b-arrow'>←</span><span class='b-tgt'>"+c.tgt+"</span></div>";
+      "<span class='b-now'>"+c.now+"</span><span class='b-arrow'>→</span><span class='b-tgt'>"+c.tgt+"</span></div>";
     d.appendChild(head);
     var b1=el("div","cc-block");b1.innerHTML="<h4>الدليل من مقاله</h4><ul>"+c.ev.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
     var b2=el("div","cc-block");b2.innerHTML="<h4>خطوات الدرجة اللي بعدها</h4><ul>"+c.steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
@@ -909,7 +910,7 @@ var MODEL=[
  [{fn:"data",t:"India's growth was slower, rising from 1% to 25% in 2016 before almost doubling to 43% in 2020."}],
  [{fn:"link",t:"As a result, "},{fn:"comp",t:"the gap between Brazil and Australia narrowed from 31 percentage points in 2000 to only 9 in 2020, whereas the difference between Australia and India widened from 33 points to 47."}]
 ];
-var LEG=[["fn-intro","مقدمة (paraphrase)"],["fn-over","overview"],["fn-data","رقم + سنة"],["fn-comp","مقارنة"],["fn-link","رابط"]];
+var LEG=[["fn-intro","مقدمة (paraphrase)","#7fa8d9"],["fn-over","overview","#e3b23c"],["fn-data","رقم + سنة","#2fa79b"],["fn-comp","مقارنة","#d97a63"],["fn-link","رابط","#c8c8dc"]];
 (function writing(){
   var secs=20*60,tick=null,running=false;
   var timerEl=$("timer"),essay=$("essay"),wcEl=$("wc");
@@ -956,7 +957,7 @@ var LEG=[["fn-intro","مقدمة (paraphrase)"],["fn-over","overview"],["fn-data
     if(!card.dataset.built){
       var html="",words=0;
       MODEL.forEach(function(sent){
-        html+="<span>";
+        html+='<span class="msent">';
         sent.forEach(function(p){
           html+='<span class="'+p.fn+'">'+p.t+"</span>";
           words+=countWords(p.t);
@@ -966,7 +967,7 @@ var LEG=[["fn-intro","مقدمة (paraphrase)"],["fn-over","overview"],["fn-data
       $("modelText").innerHTML=html;
       $("modelWc").textContent=words+" words";
       var lg="";
-      LEG.forEach(function(l){lg+='<span><i class="'+l[0]+'" style="background:rgba(255,255,255,.25)"></i>'+l[1]+"</span>";});
+      LEG.forEach(function(l){lg+='<span><i style="background:'+l[2]+'"></i>'+l[1]+"</span>";});
       $("modelLegend").innerHTML=lg;
       card.dataset.built="1";
     }
