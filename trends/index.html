@@ -687,8 +687,9 @@ function showPoint(si,i){
   var cls="flat",arrow="•",txt="أول نقطة في الرسم";
   if(diff!=null){
     var dtxt=((ap||prevAp)?"≈":"")+Math.abs(diff);
-    if(diff>0){cls="up";arrow="▲";txt="<span class='num'>+"+dtxt+"</span> نقطة مئوية عن "+YEARS[i-1];}
-    else if(diff<0){cls="down";arrow="▼";txt="<span class='num'>-"+dtxt+"</span> نقطة مئوية عن "+YEARS[i-1];}
+    var sg=((ap||prevAp)?"≈":"");
+    if(diff>0){cls="up";arrow="▲";txt="<span class='num'>"+sg+"+"+Math.abs(diff)+"</span> نقطة مئوية عن "+YEARS[i-1];}
+    else if(diff<0){cls="down";arrow="▼";txt="<span class='num'>"+sg+"-"+Math.abs(diff)+"</span> نقطة مئوية عن "+YEARS[i-1];}
     else{cls="flat";arrow="=";txt="من غير تغيير عن "+YEARS[i-1];}
   }
   var note=ap?'<div class="pi-note">رقم تقديري (interpolated) — مش من البيانات الأصلية، فمينفعش يُستخدم كرقم مؤكد في الإجابة.</div>':"";
