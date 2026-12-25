@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1a30">
+<title>IELTS Task 1 · Line Graph Practice</title>
+<style>
+:root{
+  --navy:#08152a; --card:#102341; --card2:#132a4d; --gold:#e3b23c; --gold-soft:#f2d489;
+  --teal:#2fa79b; --sky:#7fa8d9; --ink:#eaf1fa; --muted:#9fb2cc; --line:rgba(227,178,60,.18);
+  --ok:#3fbf8f; --bad:#e2685f; --r:18px; --maxw:860px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 520px at 85% -10%, #16305a 0%, rgba(22,48,90,0) 60%),
+    radial-gradient(760px 460px at -5% 105%, #0d2b3f 0%, rgba(13,43,63,0) 55%),
+    linear-gradient(180deg,#071226 0%,#08152a 45%,#071223 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.7; -webkit-text-size-adjust:100%;
+}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+.serif{font-family:Georgia,"Iowan Old Style",serif}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(7,18,38,.88);
+  border-bottom:1px solid rgba(227,178,60,.16)}
+.topbar .inner{max-width:var(--maxw);margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+.brand b{color:var(--gold)}
+.navchips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.navchips::-webkit-scrollbar{display:none}
+.navchips a{flex:0 0 auto;font-size:.76rem;color:var(--muted);text-decoration:none;padding:5px 10px;
+  border:1px solid rgba(159,178,204,.22);border-radius:999px}
+.navchips a:hover{color:var(--gold-soft);border-color:rgba(227,178,60,.5)}
+.scorepill{font-size:.78rem;color:var(--gold);border:1px solid rgba(227,178,60,.35);padding:4px 11px;
+  border-radius:999px;background:rgba(227,178,60,.07);white-space:nowrap}
+.progressline{height:3px;background:rgba(255,255,255,.06)}
+.progressline > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .45s}
+header.hero{padding:44px 0 8px}
+.kicker{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+header.hero h1{font-size:clamp(1.6rem,5.5vw,2.5rem);line-height:1.22}
+header.hero h1 .gold{color:var(--gold)}
+header.hero p.sub{color:var(--muted);margin:12px 0 0;font-size:1rem;max-width:640px}
+.metarow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.metachip{font-size:.78rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;padding:5px 13px;color:var(--muted)}
+.metachip b{color:var(--gold-soft)}
+section{padding:30px 0;scroll-margin-top:60px}
+.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.sec-num{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;
+  color:#0a1a30;background:linear-gradient(150deg,var(--gold-soft),var(--gold))}
+.sec-head h2{font-size:clamp(1.1rem,4vw,1.4rem)}
+.sec-head .lead{color:var(--muted);font-size:.9rem;margin-top:2px}
+.card{background:linear-gradient(180deg,rgba(19,42,77,.86),rgba(16,35,65,.92));border:1px solid var(--line);
+  border-radius:var(--r);padding:18px;box-shadow:0 18px 46px -32px #000}
+.card + .card{margin-top:14px}
+.explain{border-left:3px solid var(--teal);background:rgba(47,167,155,.07);border-radius:0 14px 14px 0;padding:12px 15px;margin-bottom:16px}
+.explain h3{font-size:.95rem;color:#8ce0d6;margin-bottom:6px}
+.explain ol,.explain ul{margin:0;padding-left:20px}
+.explain li{font-size:.94rem;margin-bottom:5px}
+.explain b{color:var(--gold-soft)}
+.eg{font-family:Georgia,serif;background:rgba(255,255,255,.05);border-radius:8px;padding:2px 6px;display:inline-block;margin-top:4px}
+.qcard{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.qcard.done{border-color:rgba(63,191,143,.4)}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.qnum{flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:.76rem;font-weight:700;
+  background:rgba(227,178,60,.16);color:var(--gold)}
+.qtext{flex:1;font-size:.98rem;line-height:1.6}
+.qtext.serif{font-family:Georgia,serif}
+.opts{display:grid;gap:8px}
+@media(min-width:620px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{cursor:pointer;text-align:left;font-family:inherit;font-size:.94rem;padding:10px 13px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);color:var(--ink);transition:.14s}
+.opt.serif{font-family:Georgia,serif}
+.opt:hover{border-color:rgba(227,178,60,.5);background:rgba(227,178,60,.1)}
+.opt.ok{border-color:var(--ok);background:rgba(63,191,143,.16);color:#a8efcf}
+.opt.bad{border-color:var(--bad);background:rgba(226,104,95,.14);color:#f7b8b2}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.88rem;background:rgba(47,167,155,.08);border:1px solid rgba(47,167,155,.24);
+  border-radius:10px;padding:9px 12px;color:#d3ecf3}
+.why b{color:#8ce0d6}
+.why.badwhy{background:rgba(226,104,95,.08);border-color:rgba(226,104,95,.25);color:#f3cfcb}
+textarea{width:100%;background:#0a1b33;border:1px solid rgba(159,178,204,.22);border-radius:12px;color:var(--ink);
+  font-family:Georgia,serif;font-size:1rem;line-height:1.8;padding:12px;resize:vertical}
+textarea:focus{outline:none;border-color:rgba(227,178,60,.55)}
+.btn{cursor:pointer;border:0;border-radius:11px;padding:10px 18px;font-size:.93rem;font-weight:600;font-family:inherit;
+  background:linear-gradient(150deg,var(--gold-soft),var(--gold));color:#0a1a30}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(227,178,60,.45);color:var(--gold-soft)}
+.btn.teal{background:linear-gradient(150deg,#54c6ba,var(--teal));color:#04231f}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile{cursor:pointer;font-family:Georgia,serif;font-size:.92rem;padding:7px 11px;border-radius:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);color:var(--ink)}
+.tile.used{opacity:.25;pointer-events:none}
+.aline{min-height:48px;border:1px dashed rgba(159,178,204,.32);border-radius:10px;padding:8px;display:flex;
+  flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.aline .tile{background:rgba(47,167,155,.16);border-color:rgba(47,167,155,.45)}
+.feedback{font-size:.88rem;margin-top:8px}
+.feedback.ok{color:#79dcb4}
+.feedback.bad{color:#f3a79f}
+.checklist{margin-top:8px}
+.checklist label{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.checklist input{margin-top:5px;width:17px;height:17px;accent-color:#2fa79b}
+.checklist label.done{color:#79dcb4}
+.shape{width:88px;height:46px;display:block;margin:0 auto 6px}
+.shapewrap{text-align:center}
+.modelbox{margin-top:14px;border-top:1px solid rgba(255,255,255,.09);padding-top:14px}
+.modelbox h4{margin:0 0 8px;font-size:.95rem;color:var(--gold-soft)}
+.model-text{font-family:Georgia,serif;font-size:1rem;line-height:2}
+.model-text span{border-radius:5px;padding:1px 3px}
+.model-text .msent{display:block;margin-bottom:8px}
+.fn-intro{background:rgba(127,168,217,.16);box-shadow:inset 0 -2px 0 rgba(127,168,217,.7)}
+.fn-over{background:rgba(227,178,60,.15);box-shadow:inset 0 -2px 0 rgba(227,178,60,.85)}
+.fn-data{background:rgba(47,167,155,.15);box-shadow:inset 0 -2px 0 rgba(47,167,155,.85)}
+.fn-comp{background:rgba(217,122,99,.15);box-shadow:inset 0 -2px 0 rgba(217,122,99,.85)}
+.fn-link{background:rgba(200,200,220,.1);box-shadow:inset 0 -2px 0 rgba(200,200,220,.55)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-bottom:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px}
+.timer{font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1}
+.timer.low{color:#f3a79f}
+.wc{font-size:.85rem;color:var(--muted)}
+.wc.good{color:#79dcb4}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px}
+.prompt{border-left:3px solid var(--gold);background:rgba(227,178,60,.05);border-radius:0 12px 12px 0;padding:11px 14px;margin-bottom:14px}
+.prompt p{margin:0;font-family:Georgia,serif;font-size:.96rem;line-height:1.65;color:#dbe6f5}
+.chartbox{width:100%;overflow:hidden}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:4px;font-size:.84rem}
+.legend-row span{display:flex;align-items:center;gap:6px}
+.legend-row i{width:20px;height:4px;border-radius:2px;display:inline-block}
+footer{padding:36px 0 52px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid rgba(255,255,255,.06);margin-top:26px}
+footer .sig{color:var(--gold-soft);font-size:1rem;letter-spacing:.05em;margin-bottom:5px}
+@media(max-width:640px){body{font-size:16px}.card{padding:15px;border-radius:15px}section{padding:24px 0}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="inner">
+    <div class="brand"><b>IELTS</b> · Task 1 Practice</div>
+    <nav class="navchips">
+      <a href="#reading">1 Read</a>
+      <a href="#intro">2 Introduction</a>
+      <a href="#overview">3 Overview</a>
+      <a href="#vocab">4 Vocabulary</a>
+      <a href="#grammar">5 Grammar</a>
+      <a href="#full">6 Full practice</a>
+    </nav>
+    <div class="scorepill" id="scorePill">0 / 49</div>
+  </div>
+  <div class="progressline"><i id="progressBar"></i></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Academic Writing · Task 1 · Line Graph</div>
+    <h1 class="serif">Practise step by step<br><span class="gold">and build a Band 6 answer</span></h1>
+    <p class="sub">Six short lessons. Each one explains the skill, then gives you questions with instant feedback and the reason for every answer. At the end you write a full answer with a 20-minute timer.</p>
+    <div class="metarow">
+      <div class="metachip">Goal <b>Band 6.0</b></div>
+      <div class="metachip">Graph <b>2000–2020</b></div>
+      <div class="metachip">No sign-in · works offline</div>
+    </div>
+  </div>
+</header>
+
+<style>
+/* polish layer */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+.qcard{transition:border-color .2s,box-shadow .2s,background .2s}
+.qcard.answered{background:rgba(255,255,255,.035)}
+.qcard.correct{border-color:rgba(63,191,143,.5);box-shadow:0 0 0 1px rgba(63,191,143,.12) inset}
+.qcard.wrong{border-color:rgba(226,104,95,.45)}
+.stateicon{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-left:auto}
+.stateicon.ok{background:rgba(63,191,143,.2);color:#79dcb4}
+.stateicon.no{background:rgba(226,104,95,.2);color:#f3a79f}
+.chartcard{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:8px;margin-bottom:16px}
+.skilltag{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);
+  border:1px solid rgba(47,167,155,.4);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.sumcard{background:linear-gradient(150deg,rgba(227,178,60,.1),rgba(47,167,155,.08));border:1px solid rgba(227,178,60,.3)}
+.sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:560px){.sumgrid{grid-template-columns:1fr 1fr}}
+.sumcell{background:rgba(0,0,0,.18);border-radius:12px;padding:10px;text-align:center}
+.sumcell b{display:block;font-size:1.25rem;color:var(--gold)}
+.sumcell span{font-size:.72rem;color:var(--muted)}
+.pill-note{font-size:.8rem;color:var(--muted);margin-top:8px}
+</style>
+
+<!-- ============ 1. READ THE GRAPH ============ -->
+<section id="reading">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div>
+        <h2>Read the graph first</h2>
+        <div class="lead">Before you write a word, find four facts. Your whole answer comes from them.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="explain">
+        <h3>How to read a line graph in 60 seconds</h3>
+        <ol>
+          <li><b>Look at the first year and the last year.</b> Which line starts on top? Which line ends on top?</li>
+          <li><b>Find the highest and the lowest</b> country — usually the same two at the start and at the end.</li>
+          <li><b>Find the fastest riser.</b> Do not look only at the level: a line can be low and still rise very fast. Compare the size of the jump, not the height of the line.</li>
+          <li><b>Pick one year and compare all three countries</b> in that year. This is the comparison examiners look for.</li>
+        </ol>
+      </div>
+      <div class="chartcard"><div class="chartbox" id="chartBox"></div></div>
+      <div class="legend-row" id="legendRow"></div>
+      <p class="pill-note">Values are shown at every point. Points marked ≈ are approximate (interpolated), so write “about 50%”, not an exact number.</p>
+    </div>
+    <div id="readQs"></div>
+  </div>
+</section>
+
+<!-- ============ 2. INTRODUCTION ============ -->
+<section id="intro">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div>
+        <h2>The introduction: paraphrase, don’t copy</h2>
+        <div class="lead">One sentence. Same meaning as the question, different words.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="explain">
+        <h3>Three changes are enough</h3>
+        <ul>
+          <li><b>Change the verb:</b> shows → illustrates / compares / gives information about.</li>
+          <li><b>Change the nouns:</b> the percentage of households with internet access → the proportion of homes connected to the internet.</li>
+          <li><b>Change the order:</b> put the period at the end instead of the middle.</li>
+        </ul>
+        <p style="margin:8px 0 0;font-size:.92rem">Example:<br><span class="eg">The line graph illustrates the proportion of homes with internet access in Australia, Brazil and India over a twenty-year period from 2000 to 2020.</span></p>
+        <p style="margin:8px 0 0;font-size:.92rem">Do not copy the question word for word, and do not give your opinion.</p>
+      </div>
+    </div>
+    <div id="introQs"></div>
+  </div>
+</section>
+
+<!-- ============ 3. OVERVIEW ============ -->
+<section id="overview">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div>
+        <h2>The overview: two sentences, no numbers</h2>
+        <div class="lead">This is the sentence examiners look for first. Without it, Task Achievement stays at 5.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="explain">
+        <h3>What goes in an overview</h3>
+        <ul>
+          <li><b>The overall direction:</b> did it go up, down or stay the same?</li>
+          <li><b>The highest and the lowest</b> country across the period.</li>
+          <li><b>The fastest change</b> — who moved most?</li>
+          <li><b>No numbers from the graph</b> (years are fine). Numbers belong in the body paragraphs.</li>
+        </ul>
+        <p style="margin:8px 0 0;font-size:.92rem">Example:<br><span class="eg">Overall, internet access rose in all three countries. Australia remained the highest throughout, while India stayed the lowest, although its growth was the fastest at the end of the period.</span></p>
+      </div>
+    </div>
+    <div id="overQs"></div>
+  </div>
+</section>
+
+<!-- ============ 4. VOCABULARY ============ -->
+<section id="vocab">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div>
+        <h2>Vocabulary: name the shape, then use it</h2>
+        <div class="lead">Eight words cover almost every line you will ever see in Task 1.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="explain">
+        <h3>The eight shapes</h3>
+        <ul>
+          <li><b>rise</b> — goes up steadily &nbsp;·&nbsp; <b>climb</b> — goes up slowly, step by step</li>
+          <li><b>surge</b> — goes up very fast &nbsp;·&nbsp; <b>plateau</b> — goes up, then stays flat</li>
+          <li><b>dip</b> — a small fall, then up again &nbsp;·&nbsp; <b>fluctuate</b> — up and down, up and down</li>
+          <li><b>peak</b> — reaches its highest point, then falls &nbsp;·&nbsp; <b>decline</b> — goes down</li>
+        </ul>
+        <p style="margin:8px 0 0;font-size:.92rem">Useful adverbs: <b>sharply</b>, <b>steadily</b>, <b>gradually</b>, <b>slightly</b>.</p>
+      </div>
+    </div>
+    <div id="vocabQs"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:1rem;margin-bottom:4px">Fix the wrong word</h3>
+      <p class="pill-note" style="margin:0 0 12px">Each sentence has one wrong trend word. Choose the word that should replace it.</p>
+      <div id="fixQs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. GRAMMAR ============ -->
+<section id="grammar">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <div>
+        <h2>Comparison and grammar</h2>
+        <div class="lead">The four grammar points that cost the most marks — and the easiest to fix.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="explain">
+        <h3>Rules to memorise</h3>
+        <ul>
+          <li><b>whereas / while</b> join two clauses in one sentence: <span class="eg">Australia’s figure climbed, whereas Brazil’s grew faster.</span></li>
+          <li><b>compared with</b> joins two figures: <span class="eg">100% in Australia, compared with 75% in Brazil.</span></li>
+          <li><b>Past simple</b>, because the period is finished: rise → <b>rose</b>, fall → <b>fell</b>, grow → <b>grew</b>, double → <b>doubled</b>.</li>
+          <li><b>a / an</b> follows the sound: <b>a</b> steady rise, <b>an</b> increase.</li>
+          <li><b>in 2000 · from 2000 to 2020 · by 2020 · at 50%</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div id="gramQs"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:1rem;margin-bottom:4px">True or false?</h3>
+      <p class="pill-note" style="margin:0 0 12px">Choose, then read the short reason.</p>
+      <div id="tfQs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. FULL PRACTICE ============ -->
+<section id="full">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <div>
+        <h2>Full practice: 20 minutes</h2>
+        <div class="lead">Same graph, full answer. When you submit, you get a model answer and a checklist to mark your own work.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="prompt">
+        <p><b>The graph below shows the percentage of households with internet access in Australia, Brazil and India between 2000 and 2020.</b><br>
+        Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br>
+        Write at least 150 words.</p>
+      </div>
+      <div class="bar">
+        <div class="timer" id="timer">20:00</div>
+        <div class="btnrow" style="margin:0">
+          <button class="btn" id="btnStart" type="button">Start</button>
+          <button class="btn ghost" id="btnReset" type="button">Reset</button>
+        </div>
+        <div class="wc" id="wc">0 words</div>
+      </div>
+      <textarea id="essay" rows="10" placeholder="Write your answer here…"></textarea>
+      <div class="btnrow">
+        <button class="btn teal" id="btnCopy" type="button">Copy my answer</button>
+        <button class="btn" id="btnSubmit" type="button">Submit and see the model</button>
+      </div>
+      <div class="feedback" id="copyMsg"></div>
+      <div class="modelbox" id="modelBox" hidden>
+        <h4>Model answer · 172 words</h4>
+        <div class="legend" id="modelLegend"></div>
+        <p class="model-text" id="modelText"></p>
+        <h4 style="margin-top:18px">Check your own answer (7 points)</h4>
+        <p class="pill-note" style="margin:0 0 6px">Tick each point only if it is true in your answer. Be honest — this is how you find the next thing to fix.</p>
+        <div class="checklist" id="checklist"></div>
+        <div class="feedback" id="checkMsg"></div>
+      </div>
+    </div>
+    <div class="card sumcard" id="summary" hidden>
+      <h3 style="font-size:1.05rem">Your practice score</h3>
+      <div class="sumgrid" id="sumGrid"></div>
+      <p class="pill-note" id="sumMsg"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sig serif">Created by Dr. Mohamed Hamdy</div>
+    <div>IELTS Academic Writing · Task 1 · Line Graph Practice</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data ---------- */
+var YEARS=[2000,2005,2010,2015,2020];
+var SERIES=[
+  {name:"Australia",color:"#e3b23c",vals:[50,65,75,85,100],approx:[0,0,0,0,0],dy:-12},
+  {name:"Brazil",   color:"#2fa79b",vals:[15,30,50,70,75],approx:[0,1,1,1,0],dy:-12},
+  {name:"India",    color:"#7fa8d9",vals:[0,5,15,25,50],approx:[0,0,0,0,0],dy:17}
+];
+var TOTAL=49;
+var state={done:{},score:0};
+
+function $(id){return document.getElementById(id);}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function words(t){var m=t.trim().match(/\S+/g);return m?m.length:0;}
+function hasDigit(t){return /\d/.test(t);}
+function low(t){return t.toLowerCase();}
+
+function addPoint(key){
+  if(state.done[key])return;
+  state.done[key]=1;state.score++;
+  var n=Math.min(state.score,TOTAL);
+  $("scorePill").textContent=n+" / "+TOTAL;
+  $("progressBar").style.width=(n/TOTAL*100).toFixed(1)+"%";
+  renderSummary();
+}
+function renderSummary(){
+  var box=$("sumGrid");
+  if(!box)return;
+  var g=$("summary");
+  var readN=0,introN=0,overN=0,vocN=0,gramN=0,fullN=0;
+  Object.keys(state.done).forEach(function(k){
+    if(k.indexOf("r")===0)readN++;
+    else if(k.indexOf("p")===0)introN++;
+    else if(k.indexOf("o")===0)overN++;
+    else if(k.indexOf("v")===0)vocN++;
+    else if(k.indexOf("g")===0||k.indexOf("t")===0)gramN++;
+    else if(k.indexOf("f")===0)fullN++;
+  });
+  var rows=[["Read the graph",readN,6],["Introduction",introN,5],["Overview",overN,5],["Vocabulary",vocN,15],["Grammar",gramN,17],["Full task",fullN,1]];
+  box.innerHTML=rows.map(function(r){return '<div class="sumcell"><b>'+r[1]+' / '+r[2]+'</b><span>'+r[0]+'</span></div>';}).join("");
+  if(state.score>0)g.hidden=false;
+  var msg;
+  if(state.score>=44)msg="Excellent. You have covered every skill. Now write the full task again without looking at the model.";
+  else if(state.score>=25)msg="Good progress. Finish the sections you have not answered yet, then do the full task.";
+  else if(state.score>0)msg="Keep going. Each section teaches one skill that the next one uses.";
+  else msg="";
+  $("sumMsg").textContent=msg;
+}
+
+/* ---------- chart ---------- */
+function dims(){
+  var narrow=window.innerWidth<640;
+  if(narrow)return {W:420,H:400,padL:40,padR:14,padT:24,padB:44,fsAxis:11,fsVal:10.5,r:4.4,hit:14};
+  return {W:820,H:430,padL:58,padR:24,padT:28,padB:52,fsAxis:13,fsVal:12,r:5,hit:16};
+}
+var CH=dims();
+function X(i){return CH.padL+i*(CH.W-CH.padL-CH.padR)/(YEARS.length-1);}
+function Y(v){return CH.padT+(CH.H-CH.padT-CH.padB)*(1-v/100);}
+function buildChart(){
+  CH=dims();
+  var s=[];
+  s.push('<svg viewBox="0 0 '+CH.W+' '+CH.H+'" role="img" aria-label="Line graph: percentage of households with internet access in Australia, Brazil and India, 2000 to 2020">');
+  for(var v=0;v<=100;v+=20){
+    var y=Y(v);
+    s.push('<line x1="'+CH.padL+'" y1="'+y+'" x2="'+(CH.W-CH.padR)+'" y2="'+y+'" stroke="rgba(255,255,255,.08)"/>');
+    s.push('<text x="'+(CH.padL-8)+'" y="'+(y+CH.fsAxis*0.35)+'" fill="#8fa4c2" font-size="'+CH.fsAxis+'" text-anchor="end" font-family="Segoe UI,sans-serif">'+v+'%</text>');
+  }
+  s.push('<line x1="'+CH.padL+'" y1="'+Y(0)+'" x2="'+(CH.W-CH.padR)+'" y2="'+Y(0)+'" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>');
+  YEARS.forEach(function(yr,i){
+    s.push('<text x="'+X(i)+'" y="'+(Y(0)+CH.fsAxis*2)+'" fill="#a9bcd6" font-size="'+CH.fsAxis+'" text-anchor="middle" font-family="Segoe UI,sans-serif">'+yr+'</text>');
+  });
+  s.push('<text x="'+CH.padL+'" y="'+(CH.padT-7)+'" fill="#8fa4c2" font-size="'+CH.fsAxis+'" font-family="Segoe UI,sans-serif">% of households with internet access</text>');
+  SERIES.forEach(function(se){
+    var pts=se.vals.map(function(v,i){return X(i)+","+Y(v);}).join(" ");
+    s.push('<polyline points="'+pts+'" fill="none" stroke="'+se.color+'" stroke-width="'+(CH.W<600?2.4:3)+'" stroke-linejoin="round" stroke-linecap="round"/>');
+  });
+  SERIES.forEach(function(se,si){
+    se.vals.forEach(function(v,i){
+      var cx=X(i),cy=Y(v),ap=!!se.approx[i],dy=se.dy,dx=0;
+      if(v>=98)dy=CH.W<600?16:18;
+      if(si===2&&i===0){dx=CH.W<600?16:20;dy=-5;}
+      if(i===0&&si!==2)dx=CH.W<600?9:12;
+      s.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+CH.r+'" fill="#0b1b34" stroke="'+se.color+'" stroke-width="2.3"/>');
+      s.push('<text x="'+(cx+dx)+'" y="'+(cy+dy)+'" fill="'+se.color+'" font-size="'+CH.fsVal+'" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif">'+(ap?"≈":"")+v+'%</text>');
+    });
+  });
+  s.push('</svg>');
+  $("chartBox").innerHTML=s.join("");
+  var lg=$("legendRow");lg.innerHTML="";
+  SERIES.forEach(function(se){
+    var sp=document.createElement("span");
+    sp.innerHTML='<i style="background:'+se.color+'"></i>'+se.name;
+    lg.appendChild(sp);
+  });
+}
+buildChart();
+window.addEventListener("resize",function(){if(CH.W!==dims().W)buildChart();});
+
+/* ---------- question renderers ---------- */
+function mcq(container,item){
+  var card=el("div","qcard");
+  var head=el("div","qhead");
+  head.appendChild(el("div","qnum",item.n));
+  head.appendChild(el("div","qtext"+(item.serif?" serif":""),item.q));
+  card.appendChild(head);
+  var opts=el("div","opts"+(item.two?" two":""));
+  item.opts.forEach(function(txt,oi){
+    var b=el("button","opt"+(item.serif?" serif":""),txt);
+    b.type="button";
+    b.addEventListener("click",function(){
+      if(card.dataset.answered)return;
+      card.dataset.answered="1";
+      card.classList.add("answered");
+      Array.prototype.forEach.call(opts.children,function(x){x.disabled=true;});
+      var right=(oi===item.a);
+      if(right){b.classList.add("ok");card.classList.add("correct");}
+      else{b.classList.add("bad");card.classList.add("wrong");opts.children[item.a].classList.add("ok");}
+      var icon=el("div","stateicon "+(right?"ok":"no"),right?"✓":"✗");
+      head.appendChild(icon);
+      var why=el("div","why"+(right?"":" badwhy"),(right?"":"<b>Not quite.</b> ")+item.why);
+      card.appendChild(why);
+      if(right)addPoint(item.key);
+    });
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  container.appendChild(card);
+}
+
+function orderQ(container,item){
+  var card=el("div","qcard");
+  var head=el("div","qhead");
+  head.appendChild(el("div","qnum",item.n));
+  head.appendChild(el("div","qtext",item.q));
+  card.appendChild(head);
+  var line=el("div","aline");
+  var tiles=el("div","tiles");
+  var chosen=[];
+  item.tokens.forEach(function(w){
+    var t=el("div","tile",w);
+    t.addEventListener("click",function(){
+      if(t.classList.contains("used"))return;
+      t.classList.add("used");chosen.push({w:w,node:t});
+      var c=el("div","tile",w);
+      c.addEventListener("click",function(){
+        var at=chosen.findIndex(function(x){return x.node===t;});
+        if(at>-1)chosen.splice(at,1);
+        t.classList.remove("used");c.remove();
+      });
+      line.appendChild(c);
+    });
+    tiles.appendChild(t);
+  });
+  card.appendChild(line);card.appendChild(tiles);
+  var row=el("div","btnrow");
+  var check=el("button","btn","Check");check.type="button";
+  var reset=el("button","btn ghost","Clear");reset.type="button";
+  row.appendChild(check);row.appendChild(reset);
+  card.appendChild(row);
+  var fb=el("div","feedback");
+  card.appendChild(fb);
+  var tries=0;
+  check.addEventListener("click",function(){
+    if(card.dataset.answered)return;
+    var attempt=chosen.map(function(x){return x.w;}).join(" ");
+    if(attempt===item.answer){
+      card.dataset.answered="1";card.classList.add("correct");
+      fb.className="feedback ok";fb.textContent="Correct — this is the right order.";
+      addPoint(item.key);
+      check.disabled=true;
+    }else{
+      tries++;
+      fb.className="feedback bad";
+      fb.textContent="Not yet. Read it again from the first word: what must come first?";
+      if(tries>=2){fb.textContent="Not yet. Correct order: "+item.answer;}
+    }
+  });
+  reset.addEventListener("click",function(){
+    chosen.forEach(function(x){x.node.classList.remove("used");});
+    chosen=[];line.innerHTML="";fb.textContent="";fb.className="feedback";
+  });
+  container.appendChild(card);
+}
+
+function writeTask(container,item){
+  var card=el("div","qcard");
+  var head=el("div","qhead");
+  head.appendChild(el("div","qnum",item.n));
+  var qt=el("div","qtext",item.q);
+  head.appendChild(qt);
+  card.appendChild(head);
+  if(item.source){
+    var src=el("div","why","<b>Original:</b> <span class='serif'>"+item.source+"</span>");
+    src.style.background="rgba(255,255,255,.04)";src.style.borderColor="rgba(255,255,255,.12)";src.style.color="#dbe6f5";
+    card.appendChild(src);
+  }
+  var ta=document.createElement("textarea");
+  ta.rows=3;ta.placeholder=item.placeholder||"Write your sentence here…";
+  ta.style.marginTop="10px";
+  card.appendChild(ta);
+  var row=el("div","btnrow");
+  var check=el("button","btn","Check my answer");check.type="button";
+  row.appendChild(check);
+  card.appendChild(row);
+  var fb=el("div","feedback");
+  card.appendChild(fb);
+  var modelBox=null,tries=0;
+  check.addEventListener("click",function(){
+    var txt=ta.value.trim();
+    if(!txt){fb.className="feedback bad";fb.textContent="Write something first — even one sentence.";return;}
+    tries++;
+    var res=item.check(txt);
+    fb.className="feedback "+(res.ok?"ok":"bad");
+    fb.innerHTML=res.ok?"<b>Good.</b> ":"<b>Almost.</b> ";
+    fb.innerHTML+=res.msgs.join(" ");
+    if(res.ok)addPoint(item.key);
+    if(!modelBox){
+      modelBox=el("div","modelbox");
+      modelBox.innerHTML="<h4>A good version</h4><p class='model-text serif'>"+item.model+"</p>";
+      card.appendChild(modelBox);
+    }
+  });
+  container.appendChild(card);
+}
+
+/* ---------- section 1: read the graph ---------- */
+function overviewSentenceCheck(txt){
+  var w=words(txt),L=low(txt),msgs=[],ok=true;
+  if(w<8){ok=false;msgs.push("Write a full sentence (at least 8 words).");}
+  if(hasDigit(txt)){ok=false;msgs.push("An overview sentence should not contain numbers — take them out.");}
+  var kws=["highest","lowest","overall","rose","rise","increase","grew","growth","fastest","gap","all three"];
+  var found=kws.filter(function(k){return L.indexOf(k)>-1;});
+  if(found.length<2){ok=false;msgs.push("Mention the overall movement and the highest or lowest country.");}
+  if(ok)msgs.push("Good overview sentence — it describes the whole period.");
+  return {ok:ok,msgs:msgs};
+}
+var READ_QS=[
+ {key:"r1",n:1,q:"Which country had the highest figure in 2000?",opts:["Australia (50%)","Brazil (15%)","India (0%)","All three were the same"],a:0,
+  why:"In 2000 the gold line (Australia) is at 50%, Brazil at 15% and India at 0%."},
+ {key:"r2",n:2,q:"Which country’s figure rose the most between 2000 and 2020?",opts:["Australia (+50 points)","Brazil (+60 points)","India (+50 points)","They all rose by the same amount"],a:1,
+  why:"Brazil went from 15% to 75%, a rise of 60 percentage points. Australia rose 50 points (50→100) and India 50 points (0→50)."},
+ {key:"r3",n:3,q:"In 2020, what was the difference between Australia and India?",opts:["25 percentage points","50 percentage points","75 percentage points","100 percentage points"],a:1,
+  why:"Australia 100% − India 50% = 50 percentage points."},
+ {key:"r4",n:4,q:"In 2020, which country was closer to Australia?",opts:["Brazil (25 points behind)","India (50 points behind)","They were equally close","Neither of them"],a:0,
+  why:"Brazil is at 75%, only 25 points below Australia’s 100%. India is at 50%, which is 50 points below."},
+ {key:"r5",n:5,q:"What happened to the gap between Australia and Brazil between 2000 and 2020?",opts:["It widened from 25 to 35 points","It narrowed from 35 to 25 points","It stayed exactly the same","It disappeared completely"],a:1,
+  why:"2000: 50 − 15 = 35 points. 2020: 100 − 75 = 25 points. The gap narrowed."}
+];
+(function renderRead(){
+  var box=$("readQs");
+  READ_QS.forEach(function(it){mcq(box,it);});
+  writeTask(box,{key:"r6",n:6,
+    q:"Now write <b>one overview sentence</b> for this graph. Use the words highest / lowest / overall — and no numbers.",
+    placeholder:"Overall, …",
+    check:overviewSentenceCheck,
+    model:"Overall, internet access increased in all three countries, but Australia remained the highest while India stayed the lowest."});
+})();
+
+/* ---------- section 2: introduction ---------- */
+function paraCheck(spec){
+  return function(txt){
+    var w=words(txt),L=low(txt),msgs=[],ok=true;
+    if(w<8){ok=false;msgs.push("Write a full sentence (at least 8 words).");}
+    if(!spec.verbs.some(function(v){return L.indexOf(v)>-1;})){ok=false;msgs.push("Change the verb: use <b>illustrates</b>, <b>compares</b> or <b>gives information about</b>.");}
+    if(!spec.nouns.some(function(v){return L.indexOf(v)>-1;})){ok=false;msgs.push("Change the nouns too — try <b>proportion</b>, <b>share</b>, <b>homes</b> or <b>households</b>.");}
+    if(!spec.time.some(function(v){return L.indexOf(v)>-1;})){ok=false;msgs.push("Keep the period: <b>2000</b> and <b>2020</b>, or “the period”.");}
+    if(ok)msgs.push("Same meaning, different words — that is exactly what the examiner wants.");
+    return {ok:ok,msgs:msgs};
+  };
+}
+var INTRO_QS=[
+ {key:"p1",n:7,source:"The graph below shows the percentage of households with internet access in Australia, Brazil and India between 2000 and 2020.",
+  q:"Rewrite this sentence. Change the verb and the nouns.",
+  verbs:["illustrat","compar","gives information","outline","present"],nouns:["proportion","share","homes","households","access"],time:["2000","period"],
+  model:"The line graph illustrates the proportion of homes with internet access in Australia, Brazil and India over a twenty-year period from 2000 to 2020."},
+ {key:"p2",n:8,source:"The chart shows the number of people who used the internet in three countries from 2000 to 2020.",
+  q:"Rewrite this sentence without copying it.",
+  verbs:["compar","illustrat","gives information","present"],nouns:["internet users","users","people"],time:["2000","period"],
+  model:"The chart compares the number of internet users in three countries over the period from 2000 to 2020."},
+ {key:"p3",n:9,source:"The line graph gives information about internet access in Australian, Brazilian and Indian homes over a 20-year period.",
+  q:"Rewrite this sentence. Keep the three countries and the period.",
+  verbs:["show","illustrat","compar","present"],nouns:["households","homes","proportion","percentage"],time:["2000","20-year","twenty"],
+  model:"The line graph shows the proportion of households with internet access in Australia, Brazil and India between 2000 and 2020."},
+ {key:"p4",n:10,source:"The chart below compares the proportion of homes with internet access in three countries.",
+  q:"Rewrite this sentence. The question does not give the years, so add the period.",
+  verbs:["illustrat","show","gives information"],nouns:["percentage","proportion","share"],time:["2000","period"],
+  model:"The chart illustrates the percentage of households connected to the internet in three countries between 2000 and 2020."},
+ {key:"p5",n:11,source:"The graph illustrates changes in household internet access in three countries between 2000 and 2020.",
+  q:"Rewrite this sentence. Change the verb “illustrates” and the noun “changes”.",
+  verbs:["show","compar","gives information","describe"],nouns:["households","homes","access"],time:["2000","period"],
+  model:"The line graph shows how internet access in homes changed in three countries over the twenty years from 2000 to 2020."}
+];
+(function renderIntro(){
+  var box=$("introQs");
+  INTRO_QS.forEach(function(it){
+    writeTask(box,{key:it.key,n:it.n,q:it.q,source:it.source,placeholder:"The line graph…",
+      check:paraCheck(it),model:it.model});
+  });
+})();
+
+/* ---------- section 3: overview ---------- */
+function overviewTwoCheck(txt){
+  var w=words(txt),L=low(txt),msgs=[],ok=true;
+  if(w<12){ok=false;msgs.push("Write two full sentences (at least 12 words).");}
+  if(hasDigit(txt)){ok=false;msgs.push("Remove the numbers — an overview has no percentages.");}
+  var kws=["overall","highest","lowest","fastest","all three","rose","rise","increase","grew","growth","gap"];
+  if(kws.filter(function(k){return L.indexOf(k)>-1;}).length<2){ok=false;msgs.push("Say what happened overall, and which country was highest or lowest.");}
+  var sents=(txt.match(/[.!?](\s|$)/g)||[]).length;
+  if(sents<2){ok=false;msgs.push("Use two sentences, not one long one.");}
+  if(ok)msgs.push("That is a real overview: the whole period, no single-year numbers.");
+  return {ok:ok,msgs:msgs};
+}
+(function renderOverview(){
+  var box=$("overQs");
+  mcq(box,{key:"o1",n:12,q:"Which sentence is the best overview?",
+    opts:["In 2000 Australia was 50% and in 2005 it was 65%.",
+          "Overall, access increased in all three countries, but Australia stayed the highest while India stayed the lowest.",
+          "Australia is a rich country, so it has better internet than the others.",
+          "Brazil reached about 30% in 2005."],a:1,serif:true,
+    why:"A good overview gives the whole picture in one or two sentences. A and D are details, and C is an opinion — never give an opinion in Task 1."});
+  mcq(box,{key:"o2",n:13,q:"Which sentence should <b>not</b> be in an overview?",
+    opts:["Overall, all three countries improved.","India remained the lowest throughout.",
+          "In 2005 Brazil was about 30% and in 2010 about 50%.","Australia was the highest at the end of the period."],a:2,serif:true,
+    why:"Year-by-year figures belong in the body paragraphs. The overview describes the whole period, so keep numbers out of it."});
+  orderQ(box,{key:"o3",n:14,q:"Put the overview in the right order.",
+    tokens:["and India remained the lowest.","while Australia remained the highest","internet access rose in all three countries,","Overall,"],
+    answer:"Overall, internet access rose in all three countries, while Australia remained the highest and India remained the lowest."});
+  mcq(box,{key:"o4",n:15,q:"How long should an overview be?",
+    opts:["One or two sentences","One full paragraph","As many sentences as you like","It is optional"],a:0,
+    why:"One or two clear sentences are enough. A long overview takes time you need for the body paragraphs."});
+  writeTask(box,{key:"o5",n:16,q:"Write your <b>own</b> overview in two sentences. No numbers.",
+    placeholder:"Overall, …",
+    check:overviewTwoCheck,
+    model:"Overall, internet access rose in all three countries between 2000 and 2020. Australia remained the highest throughout, while India stayed the lowest, although India’s growth was the fastest at the end of the period."});
+})();
+
+/* ---------- section 4: vocabulary ---------- */
+function shapeSvg(poly){
+  return "<div class='shapewrap'><svg class='shape' viewBox='0 0 100 54'>"+
+    "<line x1='4' y1='50' x2='96' y2='50' stroke='rgba(255,255,255,.16)'/>"+
+    "<polyline points='"+poly+"' fill='none' stroke='#e3b23c' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg></div>";
+}
+var VOCAB_QS=[
+ {key:"v1",n:17,q:shapeSvg("8,44 92,12")+"Which word describes this shape?",opts:["rise","decline","plateau","dip"],a:0,
+  why:"It goes up in a straight, steady line — a rise."},
+ {key:"v2",n:18,q:shapeSvg("8,46 30,42 55,30 92,6")+"Which word describes this shape?",opts:["climb","fluctuate","surge","decline"],a:2,
+  why:"It turns up sharply at the end — a surge. This is the shape of Brazil’s growth after 2000."},
+ {key:"v3",n:19,q:shapeSvg("8,44 38,20 62,17 92,16")+"Which word describes this shape?",opts:["dip","plateau","peak","fluctuate"],a:1,
+  why:"It rises and then stays flat — a plateau. This is Brazil between 2015 and 2020."},
+ {key:"v4",n:20,q:shapeSvg("8,32 30,30 46,40 62,29 92,26")+"Which word describes this shape?",opts:["dip","surge","plateau","peak"],a:0,
+  why:"There is a small fall and then it goes up again — a dip."},
+ {key:"v5",n:21,q:shapeSvg("8,34 24,18 40,32 56,16 72,30 92,24")+"Which word describes this shape?",opts:["rise","fluctuate","climb","decline"],a:1,
+  why:"It goes up and down repeatedly — it fluctuates."},
+ {key:"v6",n:22,q:shapeSvg("8,44 34,14 52,10 70,22 92,40")+"Which word describes this shape?",opts:["plateau","peak","surge","rise"],a:1,
+  why:"It reaches its highest point and then falls — it peaks."},
+ {key:"v7",n:23,q:shapeSvg("8,12 92,44")+"Which word describes this shape?",opts:["climb","decline","fluctuate","peak"],a:1,
+  why:"It goes down in a steady line — a decline."},
+ {key:"v8",n:24,q:shapeSvg("8,44 30,40 30,34 52,34 52,26 74,26 74,18 92,18")+"Which word describes this shape?",opts:["surge","climb","dip","decline"],a:1,
+  why:"It goes up slowly, step by step — a climb. Australia 2000–2010 is a climb (50% → 75%)."},
+ {key:"v9",n:25,q:"The line goes up very quickly and then stays flat for several years. Which verb is best?",opts:["plateau","dip","fluctuate","decline"],a:0,
+  why:"If the flat part is the main feature, describe the line as plateauing (or “levelling off”)."},
+ {key:"v10",n:26,q:"The line falls, then rises, then falls again. Which verb is best?",opts:["peak","fluctuate","climb","plateau"],a:1,
+  why:"Up and down repeatedly means it fluctuates."}
+];
+var FIX_QS=[
+ {key:"v11",n:27,q:"Australia’s figure climbed from 50% to 100% between 2000 and 2020, a sharp <b>decline</b>.",opts:["rise","dip","fluctuate","plateau"],a:0,
+  why:"The line goes up, so use rise (or increase). A decline goes down."},
+ {key:"v12",n:28,q:"Brazil’s rate <b>plateaued</b> from 15% to 75% over the period.",opts:["surged","dipped","remained stable","peaked"],a:0,
+  why:"A rise of 60 percentage points is a surge, not a plateau. A plateau is flat."},
+ {key:"v13",n:29,q:"India’s figure <b>peaked</b> at 0% in 2000.",opts:["started at","declined to","fluctuated at","levelled off at"],a:0,
+  why:"0% is the lowest point, not a peak. Use started at or stood at."},
+ {key:"v14",n:30,q:"The figure for Australia <b>fluctuated</b> steadily from 50% to 75% between 2000 and 2010.",opts:["climbed","dipped","peaked","declined"],a:0,
+  why:"The line only goes up, so it cannot fluctuate. Use climbed or rose."},
+ {key:"v15",n:31,q:"There was a <b>surge</b> of only 5 percentage points.",opts:["slight rise","sharp fall","peak","plateau"],a:0,
+  why:"A surge is big and fast. Five points is small, so write a slight rise."}
+];
+(function renderVocab(){
+  var box=$("vocabQs");
+  VOCAB_QS.forEach(function(it){mcq(box,it);});
+  var fx=$("fixQs");
+  FIX_QS.forEach(function(it){it.serif=true;mcq(fx,it);});
+})();
+
+/* ---------- section 5: grammar ---------- */
+var GRAM_QS=[
+ {key:"g1",n:32,q:"Australia’s figure climbed steadily, <b>___</b> Brazil’s grew much faster.",opts:["however","whereas","on the other hand","moreover"],a:1,
+  why:"<b>whereas</b> joins two clauses in one sentence. <b>however</b> and <b>on the other hand</b> need a new sentence (or a semicolon)."},
+ {key:"g2",n:33,q:"India remained the lowest, <b>___</b> Brazil and Australia rose sharply.",opts:["whereas","while","however","despite"],a:1,
+  why:"<b>while</b> works the same way as whereas here: two clauses, one sentence."},
+ {key:"g3",n:34,q:"In 2020, Australia had 100% of households connected, <b>___</b> 75% in Brazil.",opts:["compared with","comparing to","compare with","compared"],a:0,
+  why:"<b>compared with</b> joins two figures. “Comparing to” is wrong here, and “compared” alone is unfinished."},
+ {key:"g4",n:35,q:"Which sentence is punctuated correctly?",opts:["Brazil however grew faster after 2000.","Brazil, however, grew faster after 2000.","Brazil, however grew faster, after 2000.","However Brazil grew faster after 2000."],a:1,serif:true,
+  why:"<b>however</b> needs a comma before and after it when it is in the middle of a sentence."},
+ {key:"g5",n:36,q:"Between 2000 and 2020, internet access <b>___</b> in all three countries.",opts:["rise","rose","rised","was rise"],a:1,
+  why:"The past simple of <b>rise</b> is <b>rose</b>. “Rised” does not exist, and “was rise” has no verb."},
+ {key:"g6",n:37,q:"In 2010, the figure for Australia <b>___</b> 75%.",opts:["stand at","stood at","standing at","stands at"],a:1,
+  why:"Finished period → past simple: <b>stood at</b> 75%."},
+ {key:"g7",n:38,q:"India’s figure <b>___</b> from 25% to 50% between 2015 and 2020.",opts:["double","doubled","was double","doubling"],a:1,
+  why:"Past simple: <b>doubled</b>."},
+ {key:"g8",n:39,q:"Australia saw <b>___</b> steady rise between 2000 and 2010.",opts:["a","an","the","(no article)"],a:0,
+  why:"“Steady” starts with a consonant sound /s/, so it takes <b>a</b>."},
+ {key:"g9",n:40,q:"There was <b>___</b> increase of 60 percentage points in Brazil.",opts:["a","an","the","(no article)"],a:1,
+  why:"“Increase” starts with a vowel sound, so it takes <b>an</b>."},
+ {key:"g10",n:41,q:"<b>___</b> 2020, all Australian households were connected.",opts:["In","On","By","At"],a:2,
+  why:"<b>By 2020</b> = at that point at the latest. “In 2020” is also possible, but it means during that year, not up to it."},
+ {key:"g11",n:42,q:"The figure for Brazil rose <b>___</b> 15% <b>___</b> 75%.",opts:["from … to","from … at","in … to","at … to"],a:0,
+  why:"<b>from … to …</b> describes a range: from one figure to another."},
+ {key:"g12",n:43,q:"In 2000, 50% <b>___</b> Australian households were connected.",opts:["of","from","in","at"],a:0,
+  why:"A percentage needs <b>of</b> before the group: 50% <b>of</b> households."}
+];
+var TF_QS=[
+ {key:"t1",n:44,q:"Use the past simple (rose, fell) because 2000–2020 is a finished period.",opts:["True","False"],a:0,
+  why:"The period ends in 2020, so the action is finished: rose, fell, grew, doubled."},
+ {key:"t2",n:45,q:"“In 2020 the figure was increased to 100%” is correct for this graph.",opts:["True","False"],a:1,
+  why:"“Was increased” suggests someone caused it. Write “rose to 100%” or “reached 100%”."},
+ {key:"t3",n:46,q:"“a increase” is correct because “increase” starts with a vowel letter.",opts:["True","False"],a:1,
+  why:"It is <b>an increase</b>: a/an follows the sound, and “increase” begins with a vowel sound."},
+ {key:"t4",n:47,q:"Repeating “however” in every paragraph is good for Coherence and Cohesion.",opts:["True","False"],a:1,
+  why:"Examiners reward variety: whereas, while, by contrast, compared with, in contrast."},
+ {key:"t5",n:48,q:"An overview can include one or two numbers to be more precise.",opts:["True","False"],a:1,
+  why:"Keep numbers for the body paragraphs. The overview describes the whole period."}
+];
+(function renderGrammar(){
+  var box=$("gramQs");
+  GRAM_QS.forEach(function(it){mcq(box,it);});
+  var tf=$("tfQs");
+  TF_QS.forEach(function(it){it.two=true;mcq(tf,it);});
+})();
+
+/* ---------- section 6: full practice ---------- */
+var MODEL=[
+ [{fn:"intro",t:"The line graph illustrates the percentage of households with internet access in Australia, Brazil and India between 2000 and 2020."}],
+ [{fn:"over",t:"Overall, access expanded in all three countries, but Australia remained the highest throughout, while India stayed the lowest, although its growth was the fastest in the final five years."}],
+ [{fn:"data",t:"In 2000, half of all Australian households were connected, compared with 15% in Brazil and none at all in India."}],
+ [{fn:"data",t:"Australia’s figure then climbed steadily, reaching 75% in 2010 and touching 100% by 2020, a rise of 50 percentage points."}],
+ [{fn:"data",t:"By 2020, internet access had become universal in Australia, with every household connected."}],
+ [{fn:"link",t:"Brazil, by contrast, "},{fn:"comp",t:"grew much faster after 2000, rising from 15% to 75% at the end of the period."}],
+ [{fn:"data",t:"India’s growth was slow at first, climbing from 0% to 25% in 2015 before doubling to 50% in 2020."}],
+ [{fn:"link",t:"As a result, "},{fn:"comp",t:"the gap between Brazil and Australia narrowed from 35 percentage points in 2000 to 25 in 2020, whereas the difference between Australia and India remained unchanged at 50 points."}]
+];
+var LEG=[["#7fa8d9","introduction"],["#e3b23c","overview"],["#2fa79b","data"],["#d97a63","comparison"],["#c8c8dc","linker"]];
+var CHECKS=[
+ "My introduction paraphrases the question — it does not copy it.",
+ "My overview is one or two sentences, with no numbers.",
+ "I made at least three comparisons in the same year (for example 2020).",
+ "I did not repeat the same linker — I used whereas, while or by contrast as well.",
+ "Every number has a country and a year next to it.",
+ "I used the past simple correctly (rose, fell, grew, doubled).",
+ "My answer is at least 150 words."
+];
+(function fullPractice(){
+  var secs=20*60,tick=null,running=false;
+  var timerEl=$("timer"),essay=$("essay"),wcEl=$("wc");
+  function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+  function paint(){timerEl.textContent=fmt(secs);timerEl.classList.toggle("low",secs<=120);}
+  $("btnStart").addEventListener("click",function(){
+    if(running){clearInterval(tick);running=false;this.textContent="Continue";return;}
+    running=true;this.textContent="Pause";
+    tick=setInterval(function(){
+      secs--;paint();
+      if(secs<=0){clearInterval(tick);running=false;$("btnStart").textContent="Time is up";$("btnStart").disabled=true;}
+    },1000);
+  });
+  $("btnReset").addEventListener("click",function(){
+    clearInterval(tick);running=false;secs=20*60;paint();
+    $("btnStart").textContent="Start";$("btnStart").disabled=false;
+  });
+  essay.addEventListener("input",function(){
+    var n=words(essay.value);
+    wcEl.textContent=n+" words";
+    wcEl.classList.toggle("good",n>=150);
+    var last=$("checklist").lastElementChild;
+    if(last){var cb=last.querySelector("input");if(cb){cb.checked=n>=150;last.classList.toggle("done",n>=150);}}
+  });
+  $("btnCopy").addEventListener("click",function(){
+    var txt=essay.value;
+    if(!txt.trim()){$("copyMsg").className="feedback bad";$("copyMsg").textContent="There is nothing to copy yet.";return;}
+    function done(){$("copyMsg").className="feedback ok";$("copyMsg").textContent="Copied. Paste it wherever you need it.";}
+    function fallback(){
+      essay.focus();essay.select();
+      try{document.execCommand("copy");done();}catch(e){$("copyMsg").className="feedback bad";$("copyMsg").textContent="Select the text and copy it manually.";}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fallback);
+    else fallback();
+  });
+  $("btnSubmit").addEventListener("click",function(){
+    if(words(essay.value)<20){
+      $("copyMsg").className="feedback bad";
+      $("copyMsg").textContent="Write your answer first (at least a few sentences), then submit.";
+      return;
+    }
+    var box=$("modelBox");
+    if(!box.dataset.built){
+      var html="";
+      MODEL.forEach(function(sent){
+        html+='<span class="msent">';
+        sent.forEach(function(p){html+='<span class="'+p.fn+'">'+p.t+"</span>";});
+        html+="</span>";
+      });
+      $("modelText").innerHTML=html;
+      $("modelLegend").innerHTML=LEG.map(function(l){return '<span><i style="background:'+l[0]+'"></i>'+l[1]+"</span>";}).join("");
+      var list=$("checklist");
+      CHECKS.forEach(function(txt,i){
+        var lab=document.createElement("label");
+        var cb=document.createElement("input");cb.type="checkbox";
+        var span=document.createElement("span");span.innerHTML=txt;
+        if(i===CHECKS.length-1){
+          cb.checked=words(essay.value)>=150;
+          cb.addEventListener("change",function(){cb.checked=words(essay.value)>=150;});
+          if(cb.checked)lab.className="done";
+        }
+        cb.addEventListener("change",function(){
+          lab.classList.toggle("done",cb.checked);
+          var all=Array.prototype.every.call(list.querySelectorAll("input"),function(x){return x.checked;});
+          $("checkMsg").className="feedback ok";
+          $("checkMsg").textContent=all?"All seven points are true — this answer is ready to hand in.":"";
+        });
+        lab.appendChild(cb);lab.appendChild(span);
+        list.appendChild(lab);
+      });
+      box.dataset.built="1";
+    }
+    box.hidden=false;
+    addPoint("f1");
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  paint();
+})();
+
+/* ---------- reveal on scroll ---------- */
+(function reveal(){
+  var items=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(items,function(i){i.classList.add("in");});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+  },{rootMargin:"0px 0px -60px 0px"});
+  Array.prototype.forEach.call(items,function(i){io.observe(i);});
+})();
+renderSummary();
+})();
+</script>
+</body>
+</html>
