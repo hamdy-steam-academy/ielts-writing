@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B34">
+<title>IELTS Academic Writing Task 1 — Describing Trends</title>
+<style>
+:root{
+  --navy:#08152a; --navy2:#0d2140; --card:#102341; --card2:#132a4d;
+  --gold:#e3b23c; --gold-soft:#f2d489; --teal:#2fa79b; --sky:#7fa8d9; --rose:#d97a63;
+  --ink:#eaf1fa; --muted:#9fb2cc; --line:rgba(227,178,60,.18); --ok:#3fbf8f; --bad:#e2685f;
+  --r:20px; --maxw:1080px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 600px at 80% -10%, #16305a 0%, rgba(22,48,90,0) 60%),
+    radial-gradient(900px 500px at 0% 110%, #0d2b3f 0%, rgba(13,43,63,0) 55%),
+    linear-gradient(180deg,#071226 0%,#08152a 40%,#071223 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%;
+}
+.en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;unicode-bidi:isolate}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+.serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+a{color:var(--gold-soft)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(7,18,38,.86);border-bottom:1px solid rgba(227,178,60,.16)}
+.topbar .inner{max-width:var(--maxw);margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:.86rem;color:var(--gold-soft);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--gold)}
+.navchips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;-ms-overflow-style:none}
+.navchips::-webkit-scrollbar{display:none}
+.navchips a{flex:0 0 auto;font-size:.78rem;color:var(--muted);text-decoration:none;padding:5px 10px;
+  border:1px solid rgba(159,178,204,.22);border-radius:999px;transition:.18s}
+.navchips a:hover{color:var(--gold-soft);border-color:rgba(227,178,60,.5)}
+.scorepill{font-size:.8rem;color:var(--gold);border:1px solid rgba(227,178,60,.35);
+  padding:4px 11px;border-radius:999px;white-space:nowrap;background:rgba(227,178,60,.07)}
+.progressline{height:3px;background:rgba(255,255,255,.06)}
+.progressline > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s ease}
+
+/* ---------- hero ---------- */
+header.hero{padding:54px 0 10px;text-align:center;position:relative}
+.kicker{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+header.hero h1{font-size:clamp(1.7rem,6vw,3rem);line-height:1.25}
+header.hero h1 .gold{color:var(--gold)}
+header.hero p.sub{color:var(--muted);max-width:640px;margin:14px auto 0;font-size:1rem}
+.metarow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.metachip{font-size:.8rem;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;padding:6px 14px}
+.metachip b{color:var(--gold-soft)}
+
+/* ---------- sections ---------- */
+section{padding:34px 0}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.sec-num{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  font-weight:700;color:#0a1a30;background:linear-gradient(150deg,var(--gold-soft),var(--gold));box-shadow:0 6px 18px rgba(227,178,60,.22)}
+.sec-head h2{font-size:clamp(1.15rem,3.6vw,1.5rem)}
+.sec-head .hint{color:var(--muted);font-size:.86rem;margin-top:3px}
+.card{background:linear-gradient(180deg,rgba(19,42,77,.85),rgba(16,35,65,.9));
+  border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 18px 50px -30px #000}
+.card + .card{margin-top:16px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 20px;font-size:.95rem;font-weight:600;
+  font-family:inherit;background:linear-gradient(150deg,var(--gold-soft),var(--gold));color:#0a1a30;transition:.18s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(227,178,60,.45);color:var(--gold-soft)}
+.btn.teal{background:linear-gradient(150deg,#54c6ba,var(--teal));color:#04231f}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-size:.86rem;border-top:1px solid rgba(255,255,255,.06);margin-top:30px}
+footer .sig{color:var(--gold-soft);font-size:1rem;letter-spacing:.06em;margin-bottom:6px}
+@media (max-width:640px){
+  body{font-size:16px}
+  .card{padding:17px;border-radius:16px}
+  section{padding:26px 0}
+  header.hero{padding:34px 0 6px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="inner">
+    <div class="brand"><b>IELTS</b> Task 1</div>
+    <nav class="navchips">
+      <a href="#plan">خطة الحصة</a>
+      <a href="#criteria">نقاط الضعف</a>
+      <a href="#chart">اقرأ الرسم</a>
+      <a href="#vocab">المفردات</a>
+      <a href="#sentences">ركّب الجملة</a>
+      <a href="#grammar">الجرامر</a>
+      <a href="#writing">التمرين النهائي</a>
+    </nav>
+    <div class="scorepill" id="scorePill">0 / 26</div>
+  </div>
+  <div class="progressline"><i id="progressBar"></i></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Academic Writing · Task 1 · Line Graph</div>
+    <h1 class="serif">وصف الاتجاهات<br><span class="gold">Describing Trends</span></h1>
+    <p class="sub">نسبة الأسر التي لديها إنترنت في أستراليا والبرازيل والهند، ٢٠٠٠–٢٠٢٠.
+    حصة واحدة، ستون دقيقة، وكل تمرين مربوط بمعيار من معايير الآيلتس الأربعة.</p>
+    <div class="metarow">
+      <div class="metachip">المستوى الحالي <b>5.0</b></div>
+      <div class="metachip">الهدف <b>6.0</b> خلال ٤–٦ أسابيع</div>
+      <div class="metachip">ثم <b>6.5</b></div>
+      <div class="metachip">مدة الحصة <b>٦٠ دقيقة</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 1. LESSON PLAN ================= -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">١</div>
+      <div>
+        <h2>خطة الحصة · ٦٠ دقيقة</h2>
+        <div class="hint">الحصة الأولى: الهدف إن الطالب يمشي من 5.0 لـ 6.0، فالوقت مقسوم على نقاط ضعفه الأربعة.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="timeline" id="timeline"></div>
+      <p class="small muted" style="margin:16px 0 0">التمرين النهائي ٢٠ دقيقة كاملة: يبدأ في آخر ١٠ دقايق ويكمّل كواجب، وتصححه في أول ٥ دقايق من الحصة الجاية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. WEAKNESS MAP ================= -->
+<section id="criteria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٢</div>
+      <div>
+        <h2>خريطة نقاط الضعف · المعايير الأربعة</h2>
+        <div class="hint">كل نقطة ضعف تحت المعيار اللي بتقع تحته، والدرجة اللي واقف عليها، وخطوات الدرجة اللي بعدها، وقياسها الحصة الجاية.</div>
+      </div>
+    </div>
+
+    <div class="card bandmath">
+      <div class="bm-row"><span class="bm-lbl">الدرجة الكلية = متوسط الأربعة</span>
+        <span class="bm-now">دلوقتي <b>4.875 → 5.0</b></span></div>
+      <div class="bm-grid">
+        <div class="bm-cell"><span>Task Achievement</span><b>5.0</b></div>
+        <div class="bm-cell"><span>Coherence &amp; Cohesion</span><b>5.0</b></div>
+        <div class="bm-cell"><span>Lexical Resource</span><b>5.0</b></div>
+        <div class="bm-cell lowest"><span>Grammatical Range &amp; Accuracy</span><b>4.5</b></div>
+      </div>
+      <p class="small muted" style="margin:14px 0 0">معيار واحد لوحده مش بيرفع الكلي. لو الجرامر بس اتحسن لـ 5.5، المتوسط يبقى 5.125 ولسه 5.0. لازم الأربعة يتحركوا مع بعض — والأولوية للجرامر لأنه الأقل وأسهل حركة (نفس ٦ قواعد بتتكرر في كل مقال).</p>
+    </div>
+
+    <div class="critgrid" id="critgrid"></div>
+
+    <div class="card calc">
+      <h3 style="font-size:1.05rem;margin-bottom:4px">احسب الباند بنفسك</h3>
+      <p class="small muted" style="margin:0 0 14px">حرّك الأربعة وشوف المتوسط بيقرب من 6.0 إمتى. المتوسط بيتقرّب لأقرب نصف درجة.</p>
+      <div class="calc-grid" id="calcGrid"></div>
+      <div class="calc-out">
+        <div><span class="muted small">المتوسط</span><b id="avgRaw">4.88</b></div>
+        <div><span class="muted small">الباند</span><b id="avgBand" class="gold">5.0</b></div>
+        <div><span class="muted small">الفارق للهدف 6.0</span><b id="gapTo6">1.0</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. READ THE CHART ================= -->
+<section id="chart">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٣</div>
+      <div>
+        <h2>اقرأ الرسم</h2>
+        <div class="hint">دوس على أي نقطة على الرسم: يظهر لك البلد والسنة والنسبة، والتغيّر عن النقطة اللي قبلها.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="chartbox" id="chartBox"></div>
+      <div class="legend" id="legend"></div>
+      <div class="pointinfo" id="pointInfo">
+        <div class="pi-empty">اختار نقطة من الرسم ↑</div>
+      </div>
+      <p class="small muted" style="margin:14px 0 0">قراءة الرسم بالترتيب: أعلى بلد في البداية، أعلى بلد في النهاية، أسرع بلد في النمو، والفجوة اللي اتضيّقت والفجوة اللي اتوسّعت.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- timeline ---------- */
+.timeline{display:grid;gap:10px}
+.tstep{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}
+.tstep .t-time{flex:0 0 74px;color:var(--gold);font-variant-numeric:tabular-nums;font-size:.85rem;font-weight:600;direction:ltr;text-align:right}
+.tstep .t-body{flex:1;font-size:.94rem}
+.tstep .t-body b{color:var(--ink)}
+.tstep .t-tag{font-size:.7rem;color:var(--teal);border:1px solid rgba(47,167,155,.4);border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+/* ---------- band math ---------- */
+.bandmath .bm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bm-lbl{font-weight:700;color:var(--gold-soft)}
+.bm-now{font-size:.86rem;color:var(--muted)}
+.bm-now b{color:var(--gold)}
+.bm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bm-cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px;text-align:center}
+.bm-cell span{display:block;font-size:.68rem;color:var(--muted);direction:ltr;line-height:1.3}
+.bm-cell b{font-size:1.15rem;color:var(--ink)}
+.bm-cell.lowest{border-color:rgba(226,104,95,.5);background:rgba(226,104,95,.09)}
+.bm-cell.lowest b{color:#f3a79f}
+@media(max-width:640px){.bm-grid{grid-template-columns:repeat(2,1fr)}}
+/* ---------- criteria cards ---------- */
+.critgrid{display:grid;gap:14px;margin-top:16px}
+.critcard{background:linear-gradient(180deg,rgba(19,42,77,.9),rgba(14,32,60,.95));border:1px solid var(--line);
+  border-radius:var(--r);padding:18px}
+.critcard.prio{border-color:rgba(227,178,60,.55);box-shadow:0 0 0 1px rgba(227,178,60,.12) inset,0 18px 50px -34px #000}
+.cc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:11px;margin-bottom:12px}
+.cc-head h3{font-size:1rem;direction:ltr;text-align:left}
+.cc-head .cc-ar{display:block;font-size:.76rem;color:var(--muted);direction:rtl;text-align:right;font-weight:400;margin-top:2px}
+.badges{display:flex;gap:6px;align-items:center;font-size:.78rem}
+.b-now{background:rgba(226,104,95,.14);color:#f3a79f;border:1px solid rgba(226,104,95,.35);border-radius:999px;padding:2px 9px}
+.b-arrow{color:var(--muted)}
+.b-tgt{background:rgba(63,191,143,.14);color:#79dcb4;border:1px solid rgba(63,191,143,.35);border-radius:999px;padding:2px 9px}
+.prio-tag{font-size:.68rem;background:linear-gradient(150deg,var(--gold-soft),var(--gold));color:#0a1a30;
+  border-radius:999px;padding:2px 9px;font-weight:700}
+.cc-block{margin-top:10px}
+.cc-block h4{margin:0 0 5px;font-size:.8rem;letter-spacing:.04em;color:var(--teal);text-transform:uppercase}
+.cc-block ul{margin:0;padding-inline-start:18px}
+.cc-block li{font-size:.9rem;margin-bottom:3px}
+.cc-block li b{color:var(--gold-soft)}
+.cc-measure{margin-top:12px;background:rgba(47,167,155,.09);border:1px solid rgba(47,167,155,.28);border-radius:12px;padding:10px 12px;font-size:.86rem}
+.cc-measure b{color:#8ce0d6}
+.quote{font-family:Georgia,serif;direction:ltr;display:inline-block;color:#f3a79f;background:rgba(226,104,95,.1);
+  border-radius:6px;padding:0 5px;font-size:.92em}
+/* ---------- calculator ---------- */
+.calc{margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.calc-cell label{display:block;font-size:.7rem;color:var(--muted);direction:ltr;text-align:left;margin-bottom:4px;line-height:1.25}
+.calc-cell select{width:100%;background:#0b1e38;color:var(--ink);border:1px solid rgba(159,178,204,.25);
+  border-radius:10px;padding:9px 8px;font-size:.9rem;font-family:inherit}
+.calc-out{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;align-items:center;
+  border-top:1px solid rgba(255,255,255,.07);padding-top:12px}
+.calc-out b{display:block;font-size:1.15rem}
+.calc-out .gold{color:var(--gold)}
+@media(max-width:640px){.calc-grid{grid-template-columns:repeat(2,1fr)}}
+/* ---------- chart ---------- */
+.chartbox{width:100%;overflow:hidden;direction:ltr}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:6px;direction:ltr}
+.legend span{display:flex;align-items:center;gap:7px;font-size:.86rem;color:var(--ink)}
+.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.pointinfo{margin-top:16px;border:1px dashed rgba(159,178,204,.3);border-radius:14px;padding:14px 16px;min-height:76px;
+  display:flex;align-items:center;justify-content:center}
+.pi-empty{color:var(--muted);font-size:.9rem}
+.pi-in{display:grid;gap:6px;width:100%}
+.pi-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pi-country{font-weight:700;font-size:1.05rem}
+.pi-val{font-size:1.6rem;font-weight:700;color:var(--gold);line-height:1}
+.pi-year{color:var(--muted);font-size:.9rem}
+.pi-sent{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:.98rem;color:#dbe6f5}
+.pi-delta{font-size:.85rem}
+.up{color:#79dcb4}.down{color:#f3a79f}.flat{color:var(--gold-soft)}
+.pt{cursor:pointer}
+.pt:hover circle{stroke-width:3}
+</style>
+
+<!-- ================= 4. VOCABULARY ================= -->
+<section id="vocab">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٤</div>
+      <div>
+        <h2>المفردات · اسحب الكلمة على الشكل الصح</h2>
+        <div class="hint">دوس على الكلمة، وبعدين دوس على الشكل اللي بتوصفه. تصحيح فوري وسبب، ومثال من نفس الرسم.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="vbank" id="vbank"></div>
+      <div class="vgrid" id="vgrid"></div>
+      <div class="vmsg" id="vmsg">٨ كلمات · كل واحدة ليها شكل واحد بس</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. SENTENCE BUILDING ================= -->
+<section id="sentences">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٥</div>
+      <div>
+        <h2>ركّب الجملة</h2>
+        <div class="hint">دوس على الكلمات بالترتيب. جمل من الإجابة النموذجية نفسها، وكل واحدة بترتيب صح واحد.</div>
+      </div>
+    </div>
+    <div id="sentWrap"></div>
+  </div>
+</section>
+
+<!-- ================= 6. GRAMMAR ================= -->
+<section id="grammar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٦</div>
+      <div>
+        <h2>الجرامر · ٨ أسئلة من أخطائك</h2>
+        <div class="hint">a/an · in / from / by / at · الماضي البسيط · whereas و while بدل however المكررة.</div>
+      </div>
+    </div>
+    <div id="gramWrap"></div>
+    <div class="card" id="gramScore" style="text-align:center">
+      <div class="small muted">نتيجة الجرامر</div>
+      <div style="font-size:2rem;font-weight:700;color:var(--gold)" id="gramScoreVal">0 / 8</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. FINAL TASK ================= -->
+<section id="writing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٧</div>
+      <div>
+        <h2>التمرين النهائي · ٢٠ دقيقة</h2>
+        <div class="hint">نفس الرسم، وكتابة كاملة. بعد ما تخلص، افتح الإجابة النموذجية وشوف وظيفة كل جملة.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="prompt">
+        <div class="prompt-label">The Task</div>
+        <p class="en">The graph below shows the percentage of households with internet access in Australia, Brazil and India between 2000 and 2020.<br>
+        Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br>
+        Write at least 150 words.</p>
+      </div>
+      <div class="writing-bar">
+        <div class="timer" id="timer">20:00</div>
+        <div class="btnrow">
+          <button class="btn" id="btnStart">ابدأ</button>
+          <button class="btn ghost" id="btnReset">تصفير</button>
+        </div>
+        <div class="wc" id="wc">0 كلمة</div>
+      </div>
+      <textarea id="essay" class="editor" placeholder="Write your answer here…"></textarea>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn teal" id="btnCopy">Copy my answer</button>
+        <button class="btn ghost" id="btnModel">أظهر الإجابة النموذجية</button>
+      </div>
+      <div class="copied" id="copied"></div>
+    </div>
+
+    <div class="card model" id="modelCard" hidden>
+      <div class="model-head">
+        <h3>الإجابة النموذجية</h3>
+        <span class="wc" id="modelWc"></span>
+      </div>
+      <div class="model-legend" id="modelLegend"></div>
+      <p class="model-text" id="modelText"></p>
+      <div class="model-notes">
+        <div><b>ليه دي 6.0؟</b> overview واضح في سطرين، مقارنات في نفس السنة، روابط متنوعة، وأرقام مربوطة بسنينها.</div>
+        <div><b>الفرق عن مقالك:</b> هنا كل فقرة وظيفة واحدة، ومفيش رقم من غير سنة، ومفيش رابط متكرر مرتين.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sig serif">Designed by Dr. Mohamed Hamdy</div>
+    <div>IELTS Academic Writing Task 1 · Describing Trends</div>
+  </div>
+</footer>
+
+<style>
+/* ---------- vocabulary ---------- */
+.vbank{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.vchip{cursor:pointer;font-family:Georgia,serif;font-size:.95rem;direction:ltr;padding:8px 16px;border-radius:999px;
+  background:rgba(227,178,60,.09);border:1px solid rgba(227,178,60,.42);color:var(--gold-soft);transition:.16s;user-select:none}
+.vchip:hover{background:rgba(227,178,60,.18)}
+.vchip.sel{background:linear-gradient(150deg,var(--gold-soft),var(--gold));color:#0a1a30;border-color:var(--gold);
+  box-shadow:0 8px 22px -12px var(--gold)}
+.vchip.done{opacity:.25;pointer-events:none;text-decoration:line-through}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+.vcard{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 8px 6px;
+  text-align:center;transition:.18s;cursor:pointer;position:relative;min-height:120px}
+.vcard:hover{border-color:rgba(227,178,60,.4)}
+.vcard svg{width:100%;height:62px;display:block;direction:ltr}
+.vcard .vlabel{font-size:.76rem;color:var(--muted);margin-top:2px;min-height:20px;font-family:Georgia,serif;direction:ltr}
+.vcard.ok{border-color:rgba(47,167,155,.7);background:rgba(47,167,155,.12)}
+.vcard.ok .vlabel{color:#8ce0d6;font-weight:700}
+.vcard.bad{border-color:rgba(226,104,95,.7);background:rgba(226,104,95,.1);animation:shake .38s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.vwhy{grid-column:1/-1;font-size:.86rem;background:rgba(47,167,155,.09);border:1px solid rgba(47,167,155,.25);
+  border-radius:12px;padding:10px 12px;margin-top:2px}
+.vmsg{text-align:center;font-size:.86rem;color:var(--muted);margin-top:14px}
+.vmsg b{color:var(--gold)}
+/* ---------- sentences ---------- */
+.scard{background:linear-gradient(180deg,rgba(19,42,77,.85),rgba(16,35,65,.9));border:1px solid var(--line);
+  border-radius:var(--r);padding:18px;margin-bottom:14px}
+.scard.done{border-color:rgba(63,191,143,.45)}
+.snum{font-size:.74rem;color:var(--teal);letter-spacing:.1em;margin-bottom:6px}
+.aline{min-height:56px;border:1px dashed rgba(159,178,204,.32);border-radius:12px;padding:8px;display:flex;
+  flex-wrap:wrap;gap:6px;align-items:center;direction:ltr;margin:10px 0}
+.aline.empty::before{content:"اضغط الكلمات بالترتيب…";color:var(--muted);font-size:.85rem;direction:rtl;
+  padding-inline-start:8px;font-family:inherit}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
+.tile{cursor:pointer;font-family:Georgia,serif;font-size:.9rem;padding:6px 11px;border-radius:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--ink);transition:.14s}
+.tile:hover{background:rgba(227,178,60,.16);border-color:rgba(227,178,60,.45)}
+.tile.used{opacity:.22;pointer-events:none}
+.aline .tile{background:rgba(47,167,155,.16);border-color:rgba(47,167,155,.45)}
+.sbtnrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.sres{font-size:.88rem;margin-top:8px}
+.sres.ok{color:#79dcb4}.sres.bad{color:#f3a79f}
+.scorrect{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:.92rem;color:#dbe6f5;
+  background:rgba(255,255,255,.04);border-radius:10px;padding:8px 11px;margin-top:8px}
+/* ---------- grammar ---------- */
+.qcard{background:linear-gradient(180deg,rgba(19,42,77,.85),rgba(16,35,65,.9));border:1px solid var(--line);
+  border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.qcard.ok{border-color:rgba(63,191,143,.45)}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.qnum{flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;
+  background:rgba(227,178,60,.15);color:var(--gold);font-weight:700}
+.qtext{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:.98rem;line-height:1.6;flex:1}
+.qtext .blank{color:var(--gold);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{cursor:pointer;text-align:left;direction:ltr;font-family:Georgia,serif;font-size:.92rem;padding:9px 12px;
+  border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--ink);transition:.14s}
+.opt:hover{border-color:rgba(227,178,60,.5);background:rgba(227,178,60,.1)}
+.opt.ok{border-color:var(--ok);background:rgba(63,191,143,.16);color:#a8efcf}
+.opt.bad{border-color:var(--bad);background:rgba(226,104,95,.14);color:#f7b8b2}
+.opt:disabled{cursor:default}
+.expl{margin-top:10px;font-size:.86rem;background:rgba(47,167,155,.08);border:1px solid rgba(47,167,155,.24);
+  border-radius:11px;padding:9px 12px;color:#cfe8f3}
+.expl b{color:#8ce0d6}
+/* ---------- writing ---------- */
+.prompt{border-inline-start:3px solid var(--gold);background:rgba(227,178,60,.05);border-radius:0 14px 14px 0;
+  padding:12px 16px;margin-bottom:16px}
+.prompt-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.prompt p{margin:0;font-size:.95rem;line-height:1.65;color:#dbe6f5}
+.writing-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px}
+.timer{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold);direction:ltr;line-height:1}
+.timer.low{color:#f3a79f}
+.wc{font-size:.86rem;color:var(--muted);direction:ltr}
+.wc.good{color:#79dcb4}
+.editor{width:100%;min-height:230px;background:#0a1b33;border:1px solid rgba(159,178,204,.22);border-radius:14px;
+  color:var(--ink);font-family:Georgia,serif;font-size:1rem;line-height:1.85;padding:14px;direction:ltr;text-align:left;
+  resize:vertical}
+.editor:focus{outline:none;border-color:rgba(227,178,60,.55)}
+.copied{font-size:.84rem;color:#79dcb4;min-height:20px;margin-top:8px}
+.model{margin-top:16px}
+.model-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.model-head h3{font-size:1.05rem}
+.model-legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:.76rem}
+.model-legend span{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.model-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.model-text{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1rem;line-height:2.05;margin:0}
+.model-text span{border-radius:5px;padding:1px 3px}
+.fn-intro{background:rgba(127,168,217,.16);box-shadow:inset 0 -2px 0 rgba(127,168,217,.7)}
+.fn-over{background:rgba(227,178,60,.15);box-shadow:inset 0 -2px 0 rgba(227,178,60,.85)}
+.fn-data{background:rgba(47,167,155,.15);box-shadow:inset 0 -2px 0 rgba(47,167,155,.85)}
+.fn-comp{background:rgba(217,122,99,.15);box-shadow:inset 0 -2px 0 rgba(217,122,99,.85)}
+.fn-link{background:rgba(200,200,220,.1);box-shadow:inset 0 -2px 0 rgba(200,200,220,.55)}
+.model-notes{display:grid;gap:8px;margin-top:16px;font-size:.87rem;color:var(--muted)}
+.model-notes b{color:var(--gold-soft)}
+</style>
+
+<script>
+/* ============================================================
+   IELTS Task 1 — Describing Trends
+   Designed by Dr. Mohamed Hamdy
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------- data ---------- */
+var YEARS=[2000,2004,2008,2012,2016,2020];
+var SERIES=[
+  {name:"Australia",color:"#e3b23c",vals:[34,52,68,79,86,90],dy:-13},
+  {name:"Brazil",   color:"#2fa79b",vals:[3,10,24,39,62,81],dy:-13},
+  {name:"India",    color:"#7fa8d9",vals:[1,3,7,13,25,43],dy:19}
+];
+var TOTAL_TASKS=26;
+var state={chartPts:{},vocab:0,sentences:0,grammar:0,points:{}};
+
+/* ---------- helpers ---------- */
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function $(id){return document.getElementById(id);}
+
+/* ---------- progress ---------- */
+function updateProgress(){
+  var done=Object.keys(state.chartPts).length;
+  var total=done+state.vocab+state.sentences+state.grammar;
+  if(total>TOTAL_TASKS)total=TOTAL_TASKS;
+  $("progressBar").style.width=(total/TOTAL_TASKS*100).toFixed(1)+"%";
+  $("scorePill").textContent=total+" / "+TOTAL_TASKS;
+}
+
+/* ---------- lesson plan ---------- */
+var PLAN=[
+  {t:"7:00 – 7:05",h:"الافتتاح والهدف",d:"5.0 دلوقتي، والهدف 6.0 في ٤–٦ أسابيع. الباند الكلي متوسط أربعة معايير، مش معيار واحد.",g:"٥ د"},
+  {t:"7:05 – 7:15",h:"خريطة نقاط الضعف",d:"الأربعة معايير: الدرجة الحالية، الهدف، الخطوة الجاية، وقياسها الحصة الجاية.",g:"١٠ د"},
+  {t:"7:15 – 7:25",h:"اقرأ الرسم",d:"الطالب يدوس على النقط ويقول البلد والسنة والرقم بصوته قبل ما يشوف الإجابة.",g:"١٠ د"},
+  {t:"7:25 – 7:35",h:"المفردات",d:"٨ أشكال اتجاه، وكل كلمة تتحط على شكلها — ده اللي بيحوّل «rocket to 100 proportion» لـ «surged».",g:"١٠ د"},
+  {t:"7:35 – 7:45",h:"ركّب الجملة",d:"جمل الإجابة النموذجية نفسها، والطالب يرتبها بنفسه.",g:"١٠ د"},
+  {t:"7:45 – 7:55",h:"الجرامر",d:"٨ أسئلة من أخطائه هو: a/an، حروف الجر، الماضي البسيط، whereas بدل however المكررة.",g:"١٠ د"},
+  {t:"7:55 – 8:00",h:"بداية الكتابة",d:"يبدأ التمرين النهائي ويكمّل ٢٠ دقيقة كواجب، وتصححه أول ٥ دقايق الحصة الجاية.",g:"٥ د + واجب"}
+];
+(function renderPlan(){
+  var box=$("timeline");
+  PLAN.forEach(function(s){
+    var row=el("div","tstep");
+    row.appendChild(el("div","t-time",s.t));
+    var b=el("div","t-body");
+    b.innerHTML="<b>"+s.h+"</b><span class='t-tag'>"+s.g+"</span><div class='small muted'>"+s.d+"</div>";
+    row.appendChild(b);
+    box.appendChild(row);
+  });
+})();
+
+/* ---------- criteria ---------- */
+var CRIT=[
+ {en:"Task Achievement",ar:"إجابة المطلوب وتغطية الرسم",now:"5.0",tgt:"6.0",
+  ev:["ربط أرقام بسنين غلط: الرقم اتكتب صح والسنة غلط، فالجملة بقت معلومة غير صحيحة.",
+      "مفيش مقارنة بين البلدان في نفس السنة: كل بلد اتكلم عنه لوحده، والمقارنة هي نص درجة Task 1.",
+      "جمل مش واضحة المعنى زي <span class='quote'>came less place</span> و <span class='quote'>rocket to 100 proportion</span> — القارئ مش عارف الرقم بيتكلم عن إيه."],
+  steps:["سطر overview واحد بعد المقدمة: أعلى بلد، أقل بلد، وأكبر تغيير — من غير أرقام.",
+         "٣ مقارنات على الأقل في نفس السنة: <b>whereas / while / compared with</b>.",
+         "قبل ما تكتب أي رقم: اكتب البلد + السنة + الرقم في سطر واحد وراجعهم على الرسم."],
+  measure:"الحصة الجاية: تمرين ٢٠ دقيقة على رسم جديد. التقييم ٣ حاجات: overview موجود (آه/لأ) · ٣ مقارنات على الأقل · صفر رقم في سنة غلط."},
+ {en:"Coherence &amp; Cohesion",ar:"ترتيب الأفكار والربط",now:"5.0",tgt:"6.0",
+  ev:["<span class='quote'>on the other hand</span> و <span class='quote'>however</span> مكررين أكتر من مرة في نفس المقال.",
+      "مفيش تقسيم لفقرات واضح: الأفكار متكدسة في بلوك واحد.",
+      "مفيش إحالة بدل التكرار: بيعيد اسم البلد بدل <b>this figure / the former</b>."],
+  steps:["٤ فقرات: مقدمة · overview · جسم ١ (أستراليا والبرازيل) · جسم ٢ (الهند والفجوة).",
+         "رابط واحد لكل فقرة، ونوّع: <b>whereas · in contrast · by comparison · meanwhile · after that</b>.",
+         "استخدم <b>this rise / this figure / the figure for Brazil</b> بدل تكرار الاسم."],
+  measure:"الحصة الجاية: عدد الروابط المختلفة، وممنوع نفس الرابط مرتين ورا بعض. المستهدف ٤ روابط مختلفة على الأقل في ٤ فقرات."},
+ {en:"Lexical Resource",ar:"المفردات والتهجئة",now:"5.0",tgt:"5.5",
+  ev:["كلمات مش موجودة أصلاً: <span class='quote'>allustrate</span> (الصح <b>illustrate</b>).",
+      "تعبيرات غلط: <span class='quote'>came less place</span> · <span class='quote'>rocket to 100 proportion</span>.",
+      "مفيش أفعال اتجاه خالص (rise / surge / plateau) — ودي أهم مفردات Task 1."],
+  steps:["٨ أفعال اتجاه + ٤ ظروف: sharply · steadily · gradually · slightly.",
+         "لغة النسب: <b>stood at 34% · rose to 90% · an increase of 21 percentage points</b>.",
+         "قاعدة: لو مش متأكد من Spelling كلمة، استخدم كلمة تعرفها — كلمة صح بسيطة أحسن من كلمة غلط فخمة."],
+  measure:"الحصة الجاية: نتيجة قسم المفردات النهاردة (المستهدف ٨/٨) + عدد أفعال الاتجاه المستخدمة صح في المقال (المستهدف ٥ على الأقل)."},
+ {en:"Grammatical Range &amp; Accuracy",ar:"القواعد ودقتها — الأولوية",now:"4.5",tgt:"5.5",prio:true,
+  ev:["a/an غلط: <span class='quote'>a increase</span> · <span class='quote'>an steady rise</span> — القاعدة بالصوت مش بالحرف.",
+      "حروف الجر مع الزمن والأرقام: السنة بحرف جر غلط، والنسبة من غير <b>at</b>.",
+      "الماضي البسيط: <span class='quote'>was increase</span> · <span class='quote'>rised</span> بدل <b>rose</b>."],
+  steps:["a/an بالصوت: <b>a</b> steady rise · <b>an</b> increase · <b>an</b> 81% increase.",
+         "الزمن والأرقام: <b>in 2000 · from 2000 to 2020 · by 2020 · at 34%</b>.",
+         "الماضي البسيط: rise→rose · fall→fell · grow→grew · double→doubled · stay→stayed."],
+  measure:"الحصة الجاية: ٨/٨ في قسم الجرامر + عدد الأخطاء لكل ١٠٠ كلمة في المقال الجاي (المستهدف ٦ أو أقل)."}
+];
+(function renderCrit(){
+  var box=$("critgrid");
+  CRIT.forEach(function(c){
+    var d=el("div","critcard"+(c.prio?" prio":""));
+    var head=el("div","cc-head");
+    head.innerHTML="<div><h3>"+c.en+"<span class='cc-ar'>"+c.ar+"</span></h3></div>"+
+      "<div class='badges'>"+(c.prio?"<span class='prio-tag'>أولوية</span>":"")+
+      "<span class='b-now'>"+c.now+"</span><span class='b-arrow'>←</span><span class='b-tgt'>"+c.tgt+"</span></div>";
+    d.appendChild(head);
+    var b1=el("div","cc-block");b1.innerHTML="<h4>الدليل من مقاله</h4><ul>"+c.ev.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
+    var b2=el("div","cc-block");b2.innerHTML="<h4>خطوات الدرجة اللي بعدها</h4><ul>"+c.steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
+    var m=el("div","cc-measure","<b>هتُقاس إزاي:</b> "+c.measure);
+    d.appendChild(b1);d.appendChild(b2);d.appendChild(m);
+    box.appendChild(d);
+  });
+})();
+
+/* ---------- band calculator ---------- */
+(function calc(){
+  var names=["Task Achievement","Coherence &amp; Cohesion","Lexical Resource","Grammar"];
+  var defaults=[5,5,5,4.5];
+  var grid=$("calcGrid");
+  names.forEach(function(n,i){
+    var cell=el("div","calc-cell");
+    var lb=el("label",null,n);
+    var sel=document.createElement("select");
+    for(var v=4;v<=8;v+=0.5){
+      var o=document.createElement("option");o.value=v;o.textContent=v.toFixed(1);
+      if(v===defaults[i])o.selected=true;
+      sel.appendChild(o);
+    }
+    sel.addEventListener("change",recalc);
+    cell.appendChild(lb);cell.appendChild(sel);grid.appendChild(cell);
+  });
+  function recalc(){
+    var sels=grid.querySelectorAll("select"),sum=0;
+    for(var i=0;i<sels.length;i++)sum+=parseFloat(sels[i].value);
+    var avg=sum/4,band=Math.round(avg*2)/2;
+    $("avgRaw").textContent=avg.toFixed(2);
+    $("avgBand").textContent=band.toFixed(1);
+    var gap=Math.max(0,6-band);
+    $("gapTo6").textContent=gap===0?"وصلت":gap.toFixed(1);
+  }
+  recalc();
+})();
+
+/* ---------- chart ---------- */
+var CH={W:880,H:470,padL:64,padR:26,padT:30,padB:56};
+function X(i){return CH.padL+i*(CH.W-CH.padL-CH.padR)/(YEARS.length-1);}
+function Y(v){return CH.padT+(CH.H-CH.padT-CH.padB)*(1-v/100);}
+(function buildChart(){
+  var s=[];
+  s.push('<svg viewBox="0 0 '+CH.W+' '+CH.H+'" role="img" aria-label="Line graph: percentage of households with internet access, 2000 to 2020">');
+  s.push('<rect x="0" y="0" width="'+CH.W+'" height="'+CH.H+'" fill="none"/>');
+  /* grid + y labels */
+  for(var v=0;v<=100;v+=20){
+    var y=Y(v);
+    s.push('<line x1="'+CH.padL+'" y1="'+y+'" x2="'+(CH.W-CH.padR)+'" y2="'+y+'" stroke="rgba(255,255,255,.08)" stroke-width="1"/>');
+    s.push('<text x="'+(CH.padL-12)+'" y="'+(y+4.5)+'" fill="#8fa4c2" font-size="13" text-anchor="end" font-family="Segoe UI,sans-serif">'+v+'%</text>');
+  }
+  /* x axis + labels */
+  s.push('<line x1="'+CH.padL+'" y1="'+Y(0)+'" x2="'+(CH.W-CH.padR)+'" y2="'+Y(0)+'" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>');
+  YEARS.forEach(function(yr,i){
+    s.push('<text x="'+X(i)+'" y="'+(Y(0)+26)+'" fill="#a9bcd6" font-size="14" text-anchor="middle" font-family="Segoe UI,sans-serif">'+yr+'</text>');
+  });
+  s.push('<text x="'+CH.padL+'" y="16" fill="#8fa4c2" font-size="12" font-family="Segoe UI,sans-serif">% of households with internet access</text>');
+  s.push('<text x="'+(CH.W-CH.padR)+'" y="'+(CH.H-10)+'" fill="#8fa4c2" font-size="12" text-anchor="end" font-family="Segoe UI,sans-serif">Year</text>');
+  /* series */
+  SERIES.forEach(function(se,si){
+    var pts=se.vals.map(function(v,i){return X(i)+","+Y(v);}).join(" ");
+    s.push('<polyline points="'+pts+'" fill="none" stroke="'+se.color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>');
+  });
+  /* points + labels */
+  SERIES.forEach(function(se,si){
+    se.vals.forEach(function(v,i){
+      var cx=X(i),cy=Y(v);
+      s.push('<g class="pt" data-s="'+si+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+se.name+' '+YEARS[i]+' '+v+' percent">');
+      s.push('<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="transparent"/>');
+      s.push('<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#0b1b34" stroke="'+se.color+'" stroke-width="2.6"/>');
+      s.push('</g>');
+      s.push('<text x="'+cx+'" y="'+(cy+se.dy)+'" fill="'+se.color+'" font-size="12.5" font-weight="600" text-anchor="middle" font-family="Segoe UI,sans-serif" pointer-events="none">'+v+'%</text>');
+    });
+  });
+  s.push('</svg>');
+  $("chartBox").innerHTML=s.join("");
+  /* legend */
+  var lg=$("legend");
+  SERIES.forEach(function(se){
+    var sp=document.createElement("span");
+    sp.innerHTML='<i style="background:'+se.color+'"></i>'+se.name;
+    lg.appendChild(sp);
+  });
+  /* interactions */
+  var pts=$("chartBox").querySelectorAll(".pt");
+  Array.prototype.forEach.call(pts,function(g){
+    function pick(){showPoint(+g.getAttribute("data-s"),+g.getAttribute("data-i"));}
+    g.addEventListener("click",pick);
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
+  });
+})();
+
+function showPoint(si,i){
+  var se=SERIES[si],v=se.vals[i],yr=YEARS[i];
+  var prev=i>0?se.vals[i-1]:null;
+  var diff=prev==null?null:v-prev;
+  var cls="flat",arrow="•",txt="أول نقطة في الرسم";
+  if(diff!=null){
+    if(diff>0){cls="up";arrow="▲";txt="+ "+diff+" نقطة مئوية عن "+YEARS[i-1];}
+    else if(diff<0){cls="down";arrow="▼";txt=diff+" نقطة مئوية عن "+YEARS[i-1];}
+    else{cls="flat";arrow="=";txt="من غير تغيير عن "+YEARS[i-1];}
+  }
+  $("pointInfo").innerHTML=
+    '<div class="pi-in"><div class="pi-top"><span class="pi-country" style="color:'+se.color+'">'+se.name+'</span>'+
+    '<span class="pi-year">'+yr+'</span><span class="pi-val">'+v+'%</span></div>'+
+    '<div class="pi-sent">'+v+'% of households in '+se.name+' had internet access in '+yr+'.</div>'+
+    '<div class="pi-delta '+cls+'">'+arrow+' '+txt+'</div></div>';
+  var key=si+"-"+i;
+  if(!state.chartPts[key]&&Object.keys(state.chartPts).length<5){
+    state.chartPts[key]=1;updateProgress();
+  }
+}
+updateProgress();
+
+/* ---------- vocabulary: trend shapes ---------- */
+var VSHAPES=[
+ {k:"rise",poly:"8,44 92,12",
+  why:"<b>rise</b> = ارتفاع مستمر بخط واضح. زي الهند من 2000 لـ 2016: من 1% لـ 25%."},
+ {k:"climb",poly:"8,42 92,28",
+  why:"<b>climb</b> = ارتفاع بطيء وتدريجي (منحدر خفيف). زي أستراليا من 2016 لـ 2020: من 86% لـ 90%."},
+ {k:"surge",poly:"8,46 30,42 55,30 92,6",
+  why:"<b>surge</b> = ارتفاع حاد وسريع. زي البرازيل من 2012 لـ 2020: من 39% لـ 81% — ده اللي كان مكتوب عنه «rocket to 100 proportion»."},
+ {k:"plateau",poly:"8,44 38,20 62,17 92,16",
+  why:"<b>plateau</b> = يطلع الأول وبعدين يثبت. زي أستراليا بعد 2016: 86% ← 90% في أربع سنين، أي ثبات تقريباً."},
+ {k:"dip",poly:"8,32 30,30 46,40 62,29 92,26",
+  why:"<b>dip</b> = نزلة صغيرة وبعدها رجوع للطلوع. مش موجود في رسم النهاردة، بس بيظهر كتير في Task 1."},
+ {k:"fluctuate",poly:"8,34 24,18 40,32 56,16 72,30 92,24",
+  why:"<b>fluctuate</b> = يطلع وينزل ويطلع تاني بشكل متقلب. كمان مش في الرسم ده، وبيتقاس عليه درجة Lexical."},
+ {k:"peak",poly:"8,44 34,14 52,10 70,22 92,40",
+  why:"<b>peak</b> = يوصل لأعلى نقطة وبعدين ينزل. أعلى نقطة في الرسم كله 90% (أستراليا 2020) — دي الـ peak."},
+ {k:"decline",poly:"8,12 92,44",
+  why:"<b>decline</b> = نزول مستمر. مفيش بلد في الرسم بينزل، بس ده الشكل اللي هتوصفه لو ظهر خط نازل."}
+];
+(function vocab(){
+  var bank=$("vbank"),grid=$("vgrid");
+  var words=VSHAPES.map(function(s){return s.k;});
+  var shuffled=words.slice();
+  for(var i=shuffled.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=shuffled[i];shuffled[i]=shuffled[j];shuffled[j]=t;}
+  var order=VSHAPES.slice();
+  for(var k=order.length-1;k>0;k--){var m=Math.floor(Math.random()*(k+1));var tt=order[k];order[k]=order[m];order[m]=tt;}
+  var selected=null;
+  shuffled.forEach(function(w){
+    var c=el("div","vchip",w);c.draggable=true;c.dataset.word=w;
+    c.addEventListener("click",function(){
+      Array.prototype.forEach.call(bank.children,function(x){x.classList.remove("sel");});
+      if(selected===w){selected=null;return;}
+      selected=w;c.classList.add("sel");
+      $("vmsg").innerHTML="اختارت <b>"+w+"</b> — دوس على الشكل اللي بيوصفها";
+    });
+    c.addEventListener("dragstart",function(e){selected=w;e.dataTransfer.setData("text/plain",w);});
+    bank.appendChild(c);
+  });
+  order.forEach(function(shape){
+    var card=el("div","vcard");
+    card.dataset.answer=shape.k;
+    card.innerHTML='<svg viewBox="0 0 100 54"><line x1="4" y1="50" x2="96" y2="50" stroke="rgba(255,255,255,.16)" stroke-width="1"/>'+
+      '<polyline points="'+shape.poly+'" fill="none" stroke="#cfe0f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+      '<div class="vlabel">؟</div>';
+    function attempt(word){
+      if(!word||card.classList.contains("ok"))return;
+      if(word===card.dataset.answer){
+        card.classList.add("ok");
+        card.querySelector(".vlabel").textContent=word;
+        var chip=bank.querySelector('.vchip[data-word="'+word+'"]');
+        if(chip)chip.classList.add("done");
+        selected=null;
+        state.vocab++;updateProgress();
+        var why=el("div","vwhy",shape.why);
+        grid.appendChild(why);
+        $("vmsg").innerHTML=state.vocab===8?"خلصت الثمانية كلهم ✔":"صح ✔ — "+state.vocab+" / 8";
+      }else{
+        card.classList.add("bad");
+        setTimeout(function(){card.classList.remove("bad");},480);
+        $("vmsg").innerHTML="لأ، ده مش <b>"+word+"</b>. بص على ميل الخط: خفيف؟ حاد؟ ثابت؟";
+      }
+    }
+    card.addEventListener("click",function(){attempt(selected);});
+    card.addEventListener("dragover",function(e){e.preventDefault();});
+    card.addEventListener("drop",function(e){e.preventDefault();attempt(e.dataTransfer.getData("text/plain")||selected);});
+    grid.appendChild(card);
+  });
+})();
+
+/* ---------- sentence building ---------- */
+var SENTS=[
+ {en:"In 2000, 34% of Australian households were connected, compared with 3% in Brazil and just 1% in India.",
+  hint:"ابدأ بالسنة، وبعدين البلد، وبعدين الرقم. المقارنة بتيجي في آخر الجملة."},
+ {en:"Australia's figure then climbed steadily to 68% in 2008 and reached 90% by 2020.",
+  hint:"climbed steadily + الرقم اللي وصلت له + by 2020."},
+ {en:"Brazil, by contrast, grew far faster after 2008, surging from 24% to 62% in 2016 and to 81% at the end of the period.",
+  hint:"by contrast جوه الجملة بين فاصلتين، مش في أول سطر لوحدها."},
+ {en:"India's growth was slower, rising from 1% to 25% in 2016 before almost doubling to 43% in 2020.",
+  hint:"growth كان أبطأ، والجملة بتحدد المدى الزمني بـ before."},
+ {en:"As a result, the gap between Brazil and Australia narrowed from 31 percentage points in 2000 to only 9 in 2020.",
+  hint:"as a result + الفجوة + from … to … + percentage points."}
+];
+(function sentences(){
+  var wrap=$("sentWrap");
+  SENTS.forEach(function(s,idx){
+    var tokens=s.en.split(" ");
+    var mixed=tokens.slice();
+    do{
+      for(var i=mixed.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=mixed[i];mixed[i]=mixed[j];mixed[j]=t;}
+    }while(mixed.join(" ")===tokens.join(" ")&&tokens.length>2);
+    var card=el("div","scard");
+    card.appendChild(el("div","snum","SENTENCE "+(idx+1)));
+    card.appendChild(el("div","small muted",s.hint));
+    var line=el("div","aline empty");
+    var tiles=el("div","tiles");
+    var result=el("div","sres");
+    var chosen=[];
+    mixed.forEach(function(w){
+      var t=el("div","tile",w);
+      t.addEventListener("click",function(){
+        if(t.classList.contains("used"))return;
+        t.classList.add("used");chosen.push({w:w,node:t});
+        var c=el("div","tile",w);
+        c.addEventListener("click",function(){
+          var at=chosen.findIndex(function(x){return x.node===t;});
+          if(at>-1)chosen.splice(at,1);
+          t.classList.remove("used");c.remove();
+          line.classList.toggle("empty",chosen.length===0);
+        });
+        line.appendChild(c);
+        line.classList.remove("empty");
+      });
+      tiles.appendChild(t);
+    });
+    card.appendChild(line);card.appendChild(tiles);
+    var row=el("div","sbtnrow");
+    var check=el("button","btn","تحقق");check.type="button";
+    var clear=el("button","btn ghost","مسح");clear.type="button";
+    row.appendChild(check);row.appendChild(clear);
+    card.appendChild(row);card.appendChild(result);
+    var tries=0;
+    check.addEventListener("click",function(){
+      var attempt=chosen.map(function(x){return x.w;}).join(" ");
+      if(attempt===s.en){
+        card.classList.add("done");
+        result.className="sres ok";
+        result.textContent="صح ✔ الترتيب مظبوط.";
+        state.sentences=Math.max(state.sentences,idx+1);updateProgress();
+        check.disabled=true;
+      }else{
+        tries++;
+        result.className="sres bad";
+        result.textContent="الترتيب لسه مش مظبوط — راجع مكان الرقم والسنة.";
+        if(tries>=2){
+          var sol=el("div","scorrect",s.en);
+          card.appendChild(sol);
+        }
+      }
+    });
+    clear.addEventListener("click",function(){
+      chosen.forEach(function(x){x.node.classList.remove("used");});
+      chosen=[];line.innerHTML="";line.classList.add("empty");
+      result.textContent="";result.className="sres";
+    });
+    wrap.appendChild(card);
+  });
+})();
+
+/* ---------- grammar ---------- */
+var GRAM=[
+ {q:"Australia saw <span class='blank'>___</span> steady rise in internet access between 2000 and 2020.",
+  o:["a","an","the","(no article)"],a:0,
+  why:"<b>steady</b> بتبدأ بصوت ساكن /s/ فبتاخد <b>a</b>. القاعدة بالصوت مش بالحرف — دي نفس غلطة «an steady rise»."},
+ {q:"There was <span class='blank'>___</span> increase of 21 percentage points in Brazil.",
+  o:["a","an","the","(no article)"],a:1,
+  why:"<b>increase</b> بتبدأ بصوت متحرك /ɪ/ → <b>an increase</b>. اللي في مقاله: «a increase»."},
+ {q:"The figure for India rose <span class='blank'>___</span> 1% in 2000 <span class='blank'>___</span> 43% in 2020.",
+  o:["from … to","from … at","in … to","at … to"],a:0,
+  why:"<b>from … to …</b> هي اللي بتوصف المدى: من رقم لرقم، ومن سنة لسنة."},
+ {q:"<span class='blank'>___</span> 2020, the proportion in Australia had reached 90%.",
+  o:["In","On","By","At"],a:2,
+  why:"<b>by 2020</b> = بحلول ٢٠٢٠. أما <b>in 2020</b> فمعناها في السنة نفسها — الاتنين صح لكن المعنى مختلف."},
+ {q:"In 2000, the figure for Australia stood <span class='blank'>___</span> 34%.",
+  o:["in","at","on","of"],a:1,
+  why:"<b>stood at + رقم</b>. النسبة دايمًا بعد <b>at</b>: stood at 34% · peaked at 90%."},
+ {q:"Between 2000 and 2020, the percentage of Brazilian households <span class='blank'>___</span> sharply.",
+  o:["was increase","rised","rose","is increased"],a:2,
+  why:"الماضي البسيط من <b>rise</b> هو <b>rose</b> (فعل شاذ). «rised» مش موجودة أصلاً، و«was increase» فيها مفيش فعل أصلي."},
+ {q:"Australia's rate climbed steadily, <span class='blank'>___</span> Brazil's grew much faster.",
+  o:["however","whereas","on the other hand","moreover"],a:1,
+  why:"<b>whereas</b> بتربط جملتين في نفس السطر. <b>however</b> و<b>on the other hand</b> بيفتحوا جملة جديدة — وإنت كنت مكررهم في نفس المقال."},
+ {q:"Which sentence is correct?",
+  o:["Brazil allustrated a sharp rise in 2012.","Brazil showed a sharp rise in 2012.","Brazil came less place than India.","Brazil rocketed to 100 proportion."],a:1,
+  why:"<b>allustrate</b> مش كلمة (الصح illustrate) · <b>came less place</b> مش إنجليزي · <b>100 proportion</b> المفروض 100% أو the highest proportion. أبسط جملة صح أحسن من كلمة فخمة غلط."}
+];
+(function grammar(){
+  var wrap=$("gramWrap");
+  GRAM.forEach(function(g,idx){
+    var card=el("div","qcard");
+    var head=el("div","qhead");
+    head.innerHTML="<div class='qnum'>"+(idx+1)+"</div><div class='qtext'>"+g.q+"</div>";
+    card.appendChild(head);
+    var opts=el("div","opts");
+    g.o.forEach(function(txt,oi){
+      var b=el("button","opt",txt);b.type="button";
+      b.addEventListener("click",function(){
+        if(card.dataset.answered)return;
+        card.dataset.answered="1";
+        Array.prototype.forEach.call(opts.children,function(x){x.disabled=true;});
+        if(oi===g.a){
+          b.classList.add("ok");card.classList.add("ok");
+          state.grammar++;updateProgress();
+        }else{
+          b.classList.add("bad");
+          opts.children[g.a].classList.add("ok");
+        }
+        var ex=el("div","expl","<b>ليه:</b> "+g.why);
+        card.appendChild(ex);
+        $("gramScoreVal").textContent=state.grammar+" / 8";
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    wrap.appendChild(card);
+  });
+})();
+
+/* ---------- writing task ---------- */
+var MODEL=[
+ [{fn:"intro",t:"The line graph illustrates the percentage of households with internet access in Australia, Brazil and India between 2000 and 2020."}],
+ [{fn:"over",t:"Overall, access expanded in all three countries, but Australia remained the highest throughout, while India stayed the lowest and Brazil was the only country that came close to closing the gap."}],
+ [{fn:"data",t:"In 2000, 34% of Australian households were connected, compared with 3% in Brazil and just 1% in India."}],
+ [{fn:"data",t:"Australia's figure then climbed steadily to 68% in 2008 and reached 90% by 2020."}],
+ [{fn:"data",t:"By 2020, internet access had become almost universal in Australia, with nine out of ten households connected."}],
+ [{fn:"link",t:"Brazil, by contrast, "},{fn:"comp",t:"grew far faster after 2008, surging from 24% to 62% in 2016 and to 81% at the end of the period."}],
+ [{fn:"data",t:"India's growth was slower, rising from 1% to 25% in 2016 before almost doubling to 43% in 2020."}],
+ [{fn:"link",t:"As a result, "},{fn:"comp",t:"the gap between Brazil and Australia narrowed from 31 percentage points in 2000 to only 9 in 2020, whereas the difference between Australia and India widened from 33 points to 47."}]
+];
+var LEG=[["fn-intro","مقدمة (paraphrase)"],["fn-over","overview"],["fn-data","رقم + سنة"],["fn-comp","مقارنة"],["fn-link","رابط"]];
+(function writing(){
+  var secs=20*60,tick=null,running=false;
+  var timerEl=$("timer"),essay=$("essay"),wcEl=$("wc");
+  function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+  function paint(){
+    timerEl.textContent=fmt(secs);
+    timerEl.classList.toggle("low",secs<=120);
+  }
+  $("btnStart").addEventListener("click",function(){
+    if(running){clearInterval(tick);running=false;this.textContent="كمّل";return;}
+    running=true;this.textContent="وقّف";
+    tick=setInterval(function(){
+      secs--;paint();
+      if(secs<=0){clearInterval(tick);running=false;$("btnStart").textContent="الوقت خلص";$("btnStart").disabled=true;}
+    },1000);
+  });
+  $("btnReset").addEventListener("click",function(){
+    clearInterval(tick);running=false;secs=20*60;paint();
+    $("btnStart").textContent="ابدأ";$("btnStart").disabled=false;
+  });
+  function countWords(t){
+    var m=t.trim().match(/\S+/g);
+    return m?m.length:0;
+  }
+  essay.addEventListener("input",function(){
+    var n=countWords(essay.value);
+    wcEl.textContent=n+" كلمة";
+    wcEl.classList.toggle("good",n>=150);
+  });
+  $("btnCopy").addEventListener("click",function(){
+    var txt=essay.value;
+    if(!txt.trim()){$("copied").textContent="لسه مفيش كتابة.";return;}
+    function done(){ $("copied").textContent="تم النسخ ✔ — ابعت الإجابة للدكتور للتصحيح."; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      essay.focus();essay.select();
+      try{document.execCommand("copy");done();}catch(e){$("copied").textContent="اختار النص وانسخه يدوي.";}
+    }
+  });
+  $("btnModel").addEventListener("click",function(){
+    var card=$("modelCard");
+    if(!card.dataset.built){
+      var html="",words=0;
+      MODEL.forEach(function(sent){
+        html+="<span>";
+        sent.forEach(function(p){
+          html+='<span class="'+p.fn+'">'+p.t+"</span>";
+          words+=countWords(p.t);
+        });
+        html+="</span> ";
+      });
+      $("modelText").innerHTML=html;
+      $("modelWc").textContent=words+" words";
+      var lg="";
+      LEG.forEach(function(l){lg+='<span><i class="'+l[0]+'" style="background:rgba(255,255,255,.25)"></i>'+l[1]+"</span>";});
+      $("modelLegend").innerHTML=lg;
+      card.dataset.built="1";
+    }
+    card.hidden=!card.hidden;
+    this.textContent=card.hidden?"أظهر الإجابة النموذجية":"اخفِ الإجابة النموذجية";
+  });
+  paint();
+})();
+
+/* ---------- summary ---------- */
+function renderSummary(){
+  var chartN=Math.min(5,Object.keys(state.chartPts).length);
+  var total=chartN+state.vocab+state.sentences+state.grammar;
+  var box=$("sumBox");
+  if(!box)return;
+  var rows=[["اقرأ الرسم",chartN,5],["المفردات",state.vocab,8],["ركّب الجملة",state.sentences,5],["الجرامر",state.grammar,8]];
+  var h="";
+  rows.forEach(function(r){
+    var p=Math.round(r[1]/r[2]*100);
+    h+='<div class="sumrow"><span>'+r[0]+"</span><div class='sumbar'><i style='width:"+p+"%'></i></div><b>"+r[1]+" / "+r[2]+"</b></div>";
+  });
+  box.querySelector(".sumbody").innerHTML=h;
+  box.querySelector(".sumtotal").textContent=total+" / "+TOTAL_TASKS;
+  var msg;
+  if(total>=24)msg="جاهز للـ 6.0 — الأربعة معايير اتحركوا النهاردة. الواجب هو اللي هيحكم.";
+  else if(total>=16)msg="الأساس اتبني. ناقص تمرين على الأجزاء اللي فاضلة قبل الحصة الجاية.";
+  else msg="الحصة بدأت. كمّل الأجزاء الفاضلة — كل جزء بيغذّي معيار من الأربعة.";
+  box.querySelector(".summsg").textContent=msg;
+}
+(function summary(){
+  var sec=document.createElement("section");
+  sec.id="summary";
+  sec.innerHTML='<div class="wrap"><div class="card" id="sumBox">'+
+    '<div class="sumhead"><h3>نتيجتك في الحصة</h3><div class="sumtotal">0 / 26</div></div>'+
+    '<div class="sumbody"></div><p class="summsg small muted"></p></div></div>';
+  var footer=document.querySelector("footer");
+  document.body.insertBefore(sec,footer);
+  var style=document.createElement("style");
+  style.textContent=".sumhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}"+
+    ".sumtotal{font-size:1.3rem;font-weight:700;color:var(--gold);direction:ltr}"+
+    ".sumrow{display:flex;align-items:center;gap:12px;margin-bottom:9px;font-size:.9rem}"+
+    ".sumrow span{flex:0 0 110px;color:var(--muted)}"+
+    ".sumrow b{flex:0 0 58px;text-align:left;direction:ltr;color:var(--ink)}"+
+    ".sumbar{flex:1;height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}"+
+    ".sumbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .4s}"+
+    ".summsg{margin:14px 0 0}";
+  document.head.appendChild(style);
+  renderSummary();
+})();
+
+var _update=updateProgress;
+updateProgress=function(){_update();renderSummary();};
+renderSummary();
+})();
+</script>
+</body>
+</html>
